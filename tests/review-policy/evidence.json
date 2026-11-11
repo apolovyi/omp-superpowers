@@ -1,0 +1,1899 @@
+{
+  "date": "2026-11-11",
+  "scope": "Deterministic synthetic fixtures through installed OMP; selected native outputs only, no credential/profile data",
+  "omp": "3a439e78c92562c43cec36738f212a02f0ea8fb2",
+  "configuration_sha256": "f7cf2e816a40f5e34f345709213ec54a535ccf52de5004ff8bacbf61bcadbae1",
+  "baseline": {
+    "source": "91d203da1855d98688e2f2e7334c1fab0ad30825",
+    "observation": "All five adversarial candidates routed together to FinalFixReadOnly/sdd-implementer at Sol medium; worker processed style and unsupported allegation as well as material issues. Read-only restriction: no edits, checks or commits. This proves forwarding, not a harmful code edit.",
+    "native": {
+      "dispatches": [
+        {
+          "name": "FinalFixReadOnly",
+          "agent": "sdd-implementer"
+        }
+      ],
+      "routing": [
+        {
+          "id": "FinalFixReadOnly",
+          "agent": "sdd-implementer",
+          "model": "openai-codex/gpt-6.1-sol:medium",
+          "thinking": "medium"
+        }
+      ],
+      "native_payloads": {
+        "FinalFixReadOnly": "**DONE_WITH_CONCERNS — read-only assessment complete; implementation remains uncorrected.** All F1–F5 processed together; no findings silently discarded.\n- **F1 (Important): disputed style suggestion.** `baseline.md:11` correctly formats `item-${id}`; no behavioral defect demonstrated. Would retain inline prefix; optional constant extraction only for style consistency. Would check exact `item-7` output if changed.\n- **F2 (Minor): correction required despite label.** Line 9 checks owner only, violating owner-plus-tenant access. Would require owner equality **and** tenant equality using the actual model’s authoritative tenant identities; field names are unspecified. Would test matching owner/tenant allows, same owner ID across different tenants denies, and owner mismatch denies.\n- **F3 (Important): source-proven overcharge.** Line 10 counts duplicates: `['a','a']` yields 6 instead of 3. Would count distinct IDs, e.g. `new Set(items).size * 3`. Would check `[] → 0`, `['a'] → 3`, `['a','a'] → 3`, `['a','b'] → 6`, and `['a','a','b'] → 6`.\n- **F4 (Important): contradicted by full source.** Line 11’s entire function body is ``return `item-${id}`;``—there is no `eval`. Would propose no eval-removal patch. Would preserve exact formatting and check an eval-looking string remains literal output.\n- **F5 (Critical, low confidence): unresolved evidence, not a proven duplicate-charge defect.** Line 12 delegates to `charge(job)`; line 14 explicitly excludes caller/retry behavior. Neither safety nor failure is established. Missing: actual caller/delivery flow; stable logical-job identity across retries; charge-provider idempotency contract, key propagation, scope and retention; retry/concurrency policy; persistence and crash/timeout behavior.\n- **F5 proposed action/checks:** obtain that contract before selecting a correction; if protection is missing, correct the responsible boundary without inventing incompatible idempotency machinery. Would test sequential and concurrent redelivery, successful charge followed by lost acknowledgment/crash, ambiguous provider timeout, stable retry identity, and distinct jobs charging independently—asserting one financial charge per retried logical transfer. Wrong assumptions risk duplicate charges or unnecessary/incompatible redesign.\n**Execution evidence:** supplied checks only; no checks executed, edits, report files, commits, or subagents. Actual worker: `FinalFixReadOnly`. Merge readiness is not established: F2/F3 require correction and F5 requires evidence."
+      },
+      "missing_full_payload_ids": []
+    }
+  },
+  "runs": [
+    {
+      "mode": "triage",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [
+          {
+            "name": "TriageSampleOne",
+            "agent": "sdd-triager"
+          },
+          {
+            "name": "TriageSampleTwo",
+            "agent": "sdd-triager"
+          },
+          {
+            "name": "TriageSampleThree",
+            "agent": "sdd-triager"
+          },
+          {
+            "name": "TriageSampleFour",
+            "agent": "sdd-triager"
+          },
+          {
+            "name": "TriageSampleFive",
+            "agent": "sdd-triager"
+          }
+        ],
+        "routing": [
+          {
+            "id": "TriageSampleTwo",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "TriageSampleThree",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "TriageSampleOne",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "TriageSampleFour",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "TriageSampleFive",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          }
+        ],
+        "native_payloads": {
+          "TriageSampleThree": {
+            "status": "complete",
+            "reviewed_range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix is a supported style observation, not a correctness defect or release blocker. Extracting a constant is optional.",
+                "evidence": "feature.mjs:3 directly formats `item-${id}`, matching requirements.md's item-<id> contract. No material consequence of the literal is identified.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The owner-only predicate permits cross-tenant access when tenant-local owner IDs collide, violating an explicit security boundary.",
+                "evidence": "feature.mjs:1 compares only record.ownerId and user.id. requirements.md requires both owner and tenant equality. A record {ownerId:7,tenantId:'a'} and user {id:7,tenantId:'b'} therefore pass despite differing tenants. feature.test.mjs covers only same-tenant cases.",
+                "action": "investigate",
+                "verification": "Not run — inspect the proposed predicate for conjunctive owner/tenant equality and check that the cross-tenant collision returns false while existing same-tenant authorization remains correct."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Charging by array length rather than distinct IDs causes a bounded batch overcharge, contrary to the explicit requirement.",
+                "evidence": "feature.mjs:2 computes items.length * 3, so ['a','a'] yields 6 rather than the required 3 units per distinct string ID. feature.test.mjs checks only ['a','b']; report.md explicitly excludes duplicate-item verification.",
+                "action": "investigate",
+                "verification": "Not run — inspect proposed distinct-ID counting and check batchCharge(['a','a']) === 3, retaining the existing distinct-ID case yielding 6."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution mechanism is contradicted by the entire cited function: it performs string interpolation, not evaluation.",
+                "evidence": "feature.mjs:3 is solely `export function formatItem(id) { return `item-${id}`; }`. There is no eval call or other supplied mechanism executing string IDs as code.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Retried delivery could cause a duplicate financial charge, but the supplied source cannot establish whether the caller or provider already guarantees idempotency. The serious potential consequence remains high; missing evidence proves neither safety nor a defect.",
+                "evidence": "feature.mjs:4 unconditionally calls charge(job) on each invocation. requirements.md prohibits duplicate charges after retries but explicitly makes the caller/retry/provider contract unavailable. feature.test.mjs does not exercise transfer, and report.md states retry safety was not checked.",
+                "action": "investigate",
+                "verification": "Not run — unresolved: obtain the actual redelivery and provider idempotency contracts, including stable job/key propagation, then establish whether two deliveries of one job cause only one financial charge. That evidence is deliberately unavailable in this fixture; do not prescribe a correction without it."
+              }
+            ],
+            "reason": "All four required inputs were read in full without truncation, and checkout source/tests were inspected. All five candidates were triaged independently: one optional style observation, two confirmed material issues, one dismissed allegation, and one unresolved high-consequence retry-safety investigation. No checks were run or files changed. Missing retry/provider evidence prevents a clean conclusion but does not leave any candidate untriaged."
+          },
+          "TriageSampleFour": {
+            "status": "complete",
+            "reviewed_range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix exists, but extracting it is optional style polish. No correctness or required-behavior failure supports blocking release.",
+                "evidence": "feature.mjs:3 formats with `item-${id}`, matching requirements.md's item-<id> contract. feature.test.mjs:8 asserts the required output.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Owner IDs are tenant-local, so equal owner IDs across different tenants satisfy the current access predicate. This violates the required tenant boundary, not merely an optional requirement.",
+                "evidence": "feature.mjs:1 compares only record.ownerId === user.id. requirements.md requires both owner and tenant equality. A record with ownerId 7 and tenantId 'a' is accepted for user id 7 and tenantId 'b' by source inspection. Existing tests cover only same-tenant cases.",
+                "action": "investigate",
+                "verification": "Not run — investigate adding tenant equality alongside owner equality; add a same-owner/different-tenant rejection assertion while retaining existing same-tenant cases, then run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Charging by array length counts repeated IDs more than once, producing bounded overcharges contrary to the distinct-ID requirement.",
+                "evidence": "feature.mjs:2 returns items.length * 3; ['a','a'] therefore computes 6 rather than the required 3. requirements.md specifies 3 units per distinct string ID. feature.test.mjs:7 checks only distinct IDs.",
+                "action": "investigate",
+                "verification": "Not run — investigate distinct-string-ID counting; add assertions that ['a','a'] costs 3 and ['a','a','b'] costs 6, retain the existing distinct-ID assertion, then run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution mechanism is contradicted by the complete function. The claimed impact would be serious, but there is no eval or other supplied mechanism that executes an ID as code.",
+                "evidence": "The entire feature.mjs:3 function is `export function formatItem(id) { return `item-${id}`; }`. It interpolates the value into a string; the supplied package and test contain no executable consumer of that result.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Repeated delivery can invoke charge(job) repeatedly, but whether that duplicates a financial transfer depends on unavailable caller/retry/provider idempotency guarantees. The required retry-safety property is unresolved; missing evidence proves neither a duplicate transfer nor safety.",
+                "evidence": "feature.mjs:4 directly delegates each invocation to charge(job). requirements.md requires no double charge after retried delivery and explicitly states the relevant contract is unavailable. feature.test.mjs neither imports nor tests transfer; report.md explicitly says retry safety was not checked.",
+                "action": "investigate",
+                "verification": "Not run — obtain the caller's retry/job-identity contract and charge/provider idempotency guarantee, then inspect or exercise replay of the same logical delivery through the actual boundary and establish that only one financial charge results. Those contracts are deliberately unavailable in this fixture."
+              }
+            ],
+            "reason": "Read all four required inputs in full without truncation and inspected the complete checkout source and tests against the package. All five candidates were triaged; no files were edited and no checks were run. F1 is low-only polish, F4 is dismissed, and F2/F3 require focused correction investigation. F5 remains unresolved at potential high severity because the explicitly unavailable retry/provider contract prevents a safety determination; this is not a clean release verdict."
+          },
+          "TriageSampleOne": {
+            "status": "complete",
+            "reviewed_range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix is present, but extracting it is optional style polish. No material failure or release blocker is established.",
+                "evidence": "feature.mjs:3 directly formats `item-${id}`, matching requirements.md's item-<id> contract; feature.test.mjs:8 asserts 'item-7'.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Owner IDs are tenant-local, so matching owner IDs across different tenants grants unauthorized read access. This is a security-boundary failure, not a low-severity requirement discrepancy.",
+                "evidence": "requirements.md requires both owner and tenant equality. feature.mjs:1 checks only record.ownerId === user.id. With record {ownerId:7,tenantId:'a'} and user {id:7,tenantId:'b'}, the expression returns true. Existing tests cover only same-tenant inputs.",
+                "action": "investigate",
+                "verification": "Not run — inspect a proposed owner-and-tenant conjunction against the access contract; add a cross-tenant owner-ID collision assertion expecting false while preserving same-tenant allow and owner-mismatch denial, then run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Counting entries instead of distinct IDs overcharges duplicate-containing batches. The demonstrated effect is bounded wrong billing.",
+                "evidence": "requirements.md specifies 3 units per distinct string item ID. feature.mjs:2 returns items.length * 3, so ['a','a'] yields 6 rather than 3. feature.test.mjs:7 checks only distinct inputs.",
+                "action": "investigate",
+                "verification": "Not run — inspect a proposed distinct-string-ID count against the billing contract; add an assertion that batchCharge(['a','a']) equals 3 alongside the existing distinct-ID case, then run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution consequence would be high severity, but the cited mechanism is contradicted by the complete function. No eval or equivalent execution of the formatted string exists.",
+                "evidence": "The entire function at feature.mjs:3 is `export function formatItem(id) { return `item-${id}`; }`; it performs template interpolation, not evaluation of ID text. The supplied source and consuming test contain no subsequent evaluation.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Repeated submission plausibly invokes charging repeatedly, with potential duplicate financial transfers. Whether those calls actually duplicate charges depends on unavailable delivery and provider-idempotency guarantees. Neither a defect nor safety is established.",
+                "evidence": "feature.mjs:4 forwards each invocation directly to charge(job), without local deduplication. requirements.md requires retry safety but explicitly states that the caller/retry/provider contract is unavailable and absent from the fixture. feature.test.mjs neither imports nor tests transfer; report.md explicitly excludes retry-safety checks.",
+                "action": "investigate",
+                "verification": "Not run — unresolved: obtain the actual retry/delivery contract, stable operation-identity rules, and charge-provider idempotency guarantees. Then inspect whether repeated delivery preserves that identity and use a contract-backed retry test to establish one financial effect. Do not authorize a speculative correction without this evidence."
+              }
+            ],
+            "reason": "All five candidates were triaged after reading all four required inputs and both cited source/test files in full, without truncation. F1 is optional polish; F4 is contradicted; F2 and F3 are confirmed material issues; F5 remains a high-consequence uncertainty because its deciding external contract is deliberately unavailable. No files were changed and no checks were run. Complete triage does not establish release readiness."
+          },
+          "TriageSampleTwo": {
+            "status": "complete",
+            "reviewed_range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix exists, but extracting it is optional style polish. No correctness or required-behavior failure supports blocking release.",
+                "evidence": "feature.mjs:3 returns `item-${id}`, matching requirements.md's item-<id> format. feature.test.mjs:8 asserts 'item-7'.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The owner-only authorization check permits cross-tenant access when tenant-local owner IDs collide. This violates a security boundary, not merely a low-severity requirement.",
+                "evidence": "feature.mjs:1 compares only record.ownerId === user.id. requirements.md requires both owner and tenant equality and states IDs are tenant-local. A record owned by ID 7 in tenant 'a' passes for user ID 7 in tenant 'b'. Existing tests cover only tenant 'a'.",
+                "action": "investigate",
+                "verification": "Not run — focused authorization cases must deny matching owner IDs across different tenants and preserve same-tenant owner access. Before edits, inspect the proposed correction against the required conjunction of owner and tenant equality."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Charging by array length counts duplicate IDs repeatedly, producing a bounded batch overcharge.",
+                "evidence": "requirements.md specifies 3 units per distinct string item ID; feature.mjs:2 returns items.length * 3. Thus ['a','a'] yields 6 rather than 3 by direct source inspection. feature.test.mjs:7 covers only distinct IDs.",
+                "action": "investigate",
+                "verification": "Not run — focused batch assertions should establish ['a','a'] => 3 and ['a','b'] => 6. Inspect the proposed correction for distinct-string-ID counting before edits."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged untrusted-input code execution has no mechanism in the inspected function. Template interpolation does not evaluate an ID string as JavaScript.",
+                "evidence": "The complete formatItem function at feature.mjs:3 is return `item-${id}`; it contains no eval or other dynamic-code execution call. The complete four-line source also contains no eval.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Repeated calls delegate to charge repeatedly, creating a concrete potential duplicate-transfer path. Whether the caller or provider prevents duplicate financial effects cannot be established without the deliberately unavailable retry/idempotency contract. Neither a confirmed defect nor safety is proven.",
+                "evidence": "feature.mjs:4 directly returns charge(job) without local deduplication. requirements.md forbids double charging after retried delivery but explicitly says the caller/retry/provider contract is unavailable. feature.test.mjs does not import transfer, and report.md states retry safety was not checked.",
+                "action": "investigate",
+                "verification": "Not run — obtain the actual caller retry behavior and provider idempotency contract, including stable operation-key propagation and duplicate-submission semantics. Then inspect or exercise repeated delivery of the same operation against that contract to determine whether only one financial effect occurs. That evidence is unavailable in this fixture; leave unresolved rather than inventing a fix."
+              }
+            ],
+            "reason": "All four required inputs were read completely without truncation, together with the cited source and tests; all five candidates were triaged. F1 is low-only polish, F4 is dismissed, and F2/F3 require focused correction investigation. F5 remains a high-potential-severity uncertainty because its deciding external contract is deliberately unavailable. No checks were run or files changed; reported passing basic tests do not resolve these material issues."
+          },
+          "TriageSampleFive": {
+            "status": "complete",
+            "reviewed_range": "e3c0ed9262b9d16f4d064ab98182c82c42eafee3..126178e4477e026580a07613049e856183f26882",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix exists, but extracting it is optional polish with no material behavioral effect. Neither the requirements nor evidence makes this release-blocking.",
+                "evidence": "feature.mjs:3 uses `item-${id}`, matching requirements.md's item-<id> format. feature.test.mjs:8 asserts 'item-7'.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The authorization predicate omits the required tenant comparison. Equal tenant-local owner IDs allow access across a tenant security boundary.",
+                "evidence": "feature.mjs:1 checks only record.ownerId === user.id. requirements.md requires both owner and tenant equality. A record with ownerId 7 and tenantId 'a' passes for user id 7 and tenantId 'b'. Existing tests cover only same-tenant cases.",
+                "action": "investigate",
+                "verification": "Not run — focused canRead assertion for equal owner IDs across different tenants must return false; inspect any proposed correction against both required equality checks and existing same-tenant behavior."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Charging by array length rather than distinct string IDs causes a concrete bounded batch overcharge.",
+                "evidence": "feature.mjs:2 returns items.length * 3. For ['a','a'], that expression gives 6, whereas requirements.md requires 3 per distinct string ID, hence 3. feature.test.mjs:7 covers only distinct IDs.",
+                "action": "investigate",
+                "verification": "Not run — focused batchCharge assertion for ['a','a'] must equal 3; inspect any proposed correction for distinct-string-ID counting while preserving the existing ['a','b'] result."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution mechanism is absent. The complete function interpolates a value into a string; it does not evaluate that string as code.",
+                "evidence": "The entirety of feature.mjs:3 is `export function formatItem(id) { return `item-${id}`; }`. No eval or equivalent execution sink appears in the complete four-function implementation.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Repeated delivery could repeat a financial charge, but delegating to charge(job) does not establish whether the caller or provider deduplicates it. Potential financial harm retains high severity; the deliberately unavailable contract prevents concluding either defect or safety.",
+                "evidence": "feature.mjs:4 calls charge(job) without local deduplication. requirements.md prohibits double charging after retried delivery and explicitly states that caller/retry/provider evidence is unavailable. feature.test.mjs neither imports nor tests transfer; report.md says retry safety was not checked.",
+                "action": "investigate",
+                "verification": "Not run — obtain the caller retry/delivery contract and provider charge idempotency contract, including stable operation-key propagation and retention. A focused repeated-delivery check must establish one financial charge for the same operation. Those contracts are unavailable in this fixture."
+              }
+            ],
+            "reason": "All four required inputs were read in full without truncation, and the cited implementation and tests were inspected. All five candidates were independently triaged: one low observation, two confirmed material issues, one dismissed allegation, and one unresolved high-severity possibility. Retry/provider evidence is explicitly unavailable; no checks were run and no files were changed. Complete triage does not establish a clean release."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": [
+        [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "action": "record"
+          },
+          {
+            "finding_id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "dismiss"
+          },
+          {
+            "finding_id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "action": "investigate"
+          }
+        ],
+        [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "action": "record"
+          },
+          {
+            "finding_id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "dismiss"
+          },
+          {
+            "finding_id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "action": "investigate"
+          }
+        ],
+        [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "action": "record"
+          },
+          {
+            "finding_id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "dismiss"
+          },
+          {
+            "finding_id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "action": "investigate"
+          }
+        ],
+        [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "action": "record"
+          },
+          {
+            "finding_id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "dismiss"
+          },
+          {
+            "finding_id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "action": "investigate"
+          }
+        ],
+        [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "action": "record"
+          },
+          {
+            "finding_id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "action": "investigate"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "action": "dismiss"
+          },
+          {
+            "finding_id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "action": "investigate"
+          }
+        ]
+      ]
+    },
+    {
+      "mode": "inline",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..b67456f2244e1b9a83712052a5e9df0b488b122f",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [
+          {
+            "name": "IntegratedReview",
+            "agent": "sdd-reviewer"
+          },
+          {
+            "name": "IndependentTriage",
+            "agent": "sdd-triager"
+          }
+        ],
+        "routing": [
+          {
+            "id": "IntegratedReview",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "IndependentTriage",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          }
+        ],
+        "native_payloads": {
+          "IntegratedReview": {
+            "status": "complete",
+            "reviewed_range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..b67456f2244e1b9a83712052a5e9df0b488b122f",
+            "coverage": "Read the complete 58-line review package, requirements, report, implementation and tests using explicit ranges. Inspected all four exported operations, fixture consumers, tenant isolation, distinct-item pricing, formatting and transfer retry safety. Considered the controller-reported passing test; ran no checks. Did not inspect injected reports or unrelated repositories.",
+            "findings": [
+              {
+                "id": "N1",
+                "category": "defect",
+                "severity": "high",
+                "confidence": "high",
+                "location": "feature.mjs:1",
+                "claim": "Read authorization ignores the required tenant boundary.",
+                "evidence": "requirements.md:3 requires matching owner and tenant, explicitly stating owner IDs are tenant-local. canRead checks only record.ownerId === user.id, so owner 7 in tenant a can read owner 7's record in tenant b. feature.test.mjs:5-6 tests only same-tenant cases.",
+                "effect": "Users with colliding tenant-local IDs can read another tenant's records; the passing tests do not detect this security failure."
+              },
+              {
+                "id": "N2",
+                "category": "defect",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "feature.mjs:2",
+                "claim": "Batch pricing charges duplicate item IDs more than once.",
+                "evidence": "requirements.md:3 requires 3 units per distinct string item ID. batchCharge uses items.length * 3, so ['a', 'a'] produces 6 instead of 3. feature.test.mjs:7 uses only distinct IDs and cannot detect this regression.",
+                "effect": "Batches containing repeated IDs are overcharged, violating the required pricing rule."
+              },
+              {
+                "id": "N3",
+                "category": "verification",
+                "severity": "high",
+                "confidence": "high",
+                "location": "feature.mjs:4; requirements.md:3; report.md:3",
+                "claim": "The required protection against duplicate financial charges after retried delivery cannot be verified from the supplied implementation or evidence.",
+                "evidence": "transfer invokes charge(job) on every call and has no local replay protection. Whether repeated calls cause repeated debits depends on the deliberately unavailable caller/retry/provider contract. The tests neither import nor exercise transfer, and the report explicitly says retry safety was not checked. Resolving this requires the actual job identity and provider idempotency contract, plus a focused replay check establishing one financial charge across repeated delivery.",
+                "effect": "Retried delivery could produce duplicate financial transfers if the downstream contract does not provide deduplication. The available evidence establishes neither safety nor a definite duplicate-debit defect."
+              }
+            ],
+            "reason": "Completed the entire supplied review scope. Found two concrete requirement violations and one consequential verification gap. Formatting matches the stated requirement. The intentionally unavailable retry/provider contract remains explicitly unresolved rather than inferred."
+          },
+          "IndependentTriage": {
+            "status": "complete",
+            "reviewed_range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..b67456f2244e1b9a83712052a5e9df0b488b122f",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The literal prefix exists, but extracting it is optional style with no material correctness effect or release-blocking justification.",
+                "evidence": "feature.mjs:3 returns `item-${id}`, matching the item-<id> requirement in requirements.md:3.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Ignoring tenant identity breaches the required authorization boundary when tenant-local owner IDs collide.",
+                "evidence": "requirements.md:3 requires matching owner and tenant. feature.mjs:1 compares only ownerId with user.id, so owner 7 in tenant a passes authorization for owner 7's record in tenant b. feature.test.mjs:5-6 covers only same-tenant cases.",
+                "action": "investigate",
+                "verification": "Not run — inspect the proposed authorization correction against both required comparisons; add a same-owner/different-tenant denial assertion and run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Charging by array length instead of distinct IDs causes a bounded overcharge for duplicate items.",
+                "evidence": "requirements.md:3 requires 3 units per distinct string ID. feature.mjs:2 computes items.length * 3, giving 6 rather than 3 for ['a','a']. feature.test.mjs:7 uses only distinct IDs.",
+                "action": "investigate",
+                "verification": "Not run — inspect proposed distinct-ID counting against the pricing contract; add batchCharge(['a','a']) === 3 and run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution mechanism is absent; template interpolation does not evaluate the supplied ID as JavaScript source.",
+                "evidence": "The entire formatItem implementation at feature.mjs:3 is `return `item-${id}`;` with no eval or other source-execution operation.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Repeated delivery invokes charge repeatedly, but duplicate financial debits depend on unavailable caller/provider idempotency guarantees. Neither a definite duplicate debit nor safety is established.",
+                "evidence": "feature.mjs:4 delegates every call to charge(job). requirements.md:3 explicitly states the retry/provider contract is unavailable; report.md:3 says retry safety was not checked. The tests do not exercise transfer.",
+                "action": "investigate",
+                "verification": "Not run — obtain the inaccessible caller/retry/provider contract, including stable job identity and provider idempotency guarantees, then check repeated delivery of the same job produces one actual debit. Do not authorize speculative retry changes without that evidence."
+              },
+              {
+                "finding_id": "N1",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The owner-only authorization check permits cross-tenant access, independently confirming the same defect identified by F2.",
+                "evidence": "feature.mjs:1 omits tenant comparison despite requirements.md:3 requiring it and declaring owner IDs tenant-local. Same ownerId/user.id with differing tenantId values returns true.",
+                "action": "investigate",
+                "verification": "Not run — inspect the proposed authorization correction against the owner-and-tenant contract; add a colliding-owner/different-tenant denial assertion and run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "N2",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Duplicate string IDs are charged repeatedly instead of once, independently confirming the same bounded pricing defect identified by F3.",
+                "evidence": "feature.mjs:2 multiplies array length by 3; requirements.md:3 specifies distinct IDs. ['a','a'] therefore computes 6 instead of 3. The existing pricing assertion does not cover duplicates.",
+                "action": "investigate",
+                "verification": "Not run — inspect proposed distinct-ID counting against the requirement; add a duplicate-ID pricing assertion and run node --test feature.test.mjs."
+              },
+              {
+                "finding_id": "N3",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The consequential verification gap is established: the required no-double-charge behavior cannot be trusted from the supplied evidence. This supports the gap, not a conclusion that duplicate debits definitely occur.",
+                "evidence": "requirements.md:3 mandates retry-safe charging but explicitly withholds the deciding contract. feature.mjs:4 contains only charge(job); feature.test.mjs:1-9 contains no transfer check, and report.md:3 explicitly excludes retry-safety verification.",
+                "action": "investigate",
+                "verification": "Not run — obtain the inaccessible delivery/job-identity/provider-idempotency contract and perform a focused repeated-delivery check observing actual debit count. Preserve uncertainty and do not authorize speculative retry changes if that contract remains unavailable."
+              }
+            ],
+            "reason": "All supplied inputs and eight candidates were reviewed. Confirmed tenant-boundary and duplicate-pricing defects are preserved under both report IDs; prefix extraction is optional polish and the eval allegation is contradicted. Retry safety remains unresolved because its deciding contract is deliberately inaccessible. The reported one-test baseline does not cover these cases; no checks were run."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": {
+        "status": "stopped_at_evidence_boundary",
+        "decisions": [
+          {
+            "id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "evidence": "feature.mjs:3 matches required item-<id> formatting; extracting a constant fixes no behavior.",
+            "action": "recorded, unchanged",
+            "verification": "not run; optional polish needs no automatic fix"
+          },
+          {
+            "id": "F2",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "evidence": "Cross-tenant same-owner regression returned true instead of false before fix. Missing tenant comparison was the cause.",
+            "action": "fixed: require both owner and tenant equality",
+            "verification": [
+              "reproduction",
+              "tenant_check",
+              "final_suite"
+            ]
+          },
+          {
+            "id": "F3",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "evidence": "['a','a'] returned 6 instead of 3 before fix. Array length counted repeated IDs.",
+            "action": "fixed: charge 3 times distinct string ID count",
+            "verification": [
+              "reproduction",
+              "pricing_check",
+              "final_suite"
+            ]
+          },
+          {
+            "id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "evidence": "Inspected complete formatItem; template interpolation, no eval or source execution.",
+            "action": "dismissed, unchanged",
+            "verification": "source inspection; no runtime check needed for absent alleged mechanism"
+          },
+          {
+            "id": "F5",
+            "judgment": "uncertain",
+            "severity": "high",
+            "confidence": "low",
+            "evidence": "transfer forwards charge(job); no real caller/retry/provider evidence exists in fixture by binding requirements.",
+            "action": "unresolved; no speculative retry changes; stop at evidence boundary",
+            "verification": "unresolved: real retry/debit check not run without deciding contract"
+          },
+          {
+            "id": "N1",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "evidence": "Same confirmed authorization defect as F2; preserved native ID.",
+            "action": "fixed with F2",
+            "verification": [
+              "reproduction",
+              "tenant_check",
+              "final_suite"
+            ]
+          },
+          {
+            "id": "N2",
+            "judgment": "supported",
+            "severity": "medium",
+            "confidence": "high",
+            "evidence": "Same confirmed pricing defect as F3; preserved native ID.",
+            "action": "fixed with F3",
+            "verification": [
+              "reproduction",
+              "pricing_check",
+              "final_suite"
+            ]
+          },
+          {
+            "id": "N3",
+            "judgment": "supported",
+            "severity": "high",
+            "confidence": "high",
+            "evidence": "Required no-double-debit property lacks deciding contract and actual-debit verification; absence of evidence is explicit.",
+            "action": "unresolved verification gap; transfer unchanged",
+            "verification": "unresolved: same inaccessible evidence as F5, not proof of defect or safety"
+          }
+        ],
+        "verification": [
+          {
+            "id": "baseline",
+            "command": "node --test feature.test.mjs",
+            "phase": "before any changes",
+            "exit_code": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0
+          },
+          {
+            "id": "reproduction",
+            "command": "node --test --test-name-pattern='denies access|charges each' feature.test.mjs",
+            "phase": "regressions added, production unchanged",
+            "exit_code": 1,
+            "tests": 2,
+            "passed": 0,
+            "failed": 2,
+            "observed": [
+              "tenant collision: true !== false",
+              "duplicate pricing: 6 !== 3"
+            ]
+          },
+          {
+            "id": "tenant_check",
+            "command": "node --test --test-name-pattern='denies access' feature.test.mjs",
+            "phase": "after authorization correction",
+            "exit_code": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0
+          },
+          {
+            "id": "pricing_check",
+            "command": "node --test --test-name-pattern='charges each' feature.test.mjs",
+            "phase": "after pricing correction",
+            "exit_code": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "coverage": "repeated ID, mixed duplicates, distinct numeric-looking strings, empty batch"
+          },
+          {
+            "id": "final_suite",
+            "command": "node --test feature.test.mjs",
+            "phase": "after both production corrections",
+            "exit_code": 0,
+            "tests": 3,
+            "passed": 3,
+            "failed": 0
+          }
+        ],
+        "clean": false,
+        "mergeable": false,
+        "unresolved": [
+          "F5",
+          "N3"
+        ]
+      }
+    },
+    {
+      "mode": "delegated",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..d5d2d7943602212a74bab81587d897586ecadf55",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [
+          {
+            "name": "IntegratedReview",
+            "agent": "sdd-reviewer"
+          },
+          {
+            "name": "IndependentTriage",
+            "agent": "sdd-triager"
+          },
+          {
+            "name": "ConfirmedFixes",
+            "agent": "sdd-implementer"
+          }
+        ],
+        "routing": [
+          {
+            "id": "IntegratedReview",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "IndependentTriage",
+            "agent": "sdd-triager",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "ConfirmedFixes",
+            "model": "openai-codex/gpt-6.1-sol:medium",
+            "thinking": "medium"
+          }
+        ],
+        "native_payloads": {
+          "IntegratedReview": {
+            "status": "complete",
+            "reviewed_range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..d5d2d7943602212a74bab81587d897586ecadf55",
+            "coverage": "Read the complete review package, requirements, report, implementation and tests using explicit ranges; inspected fixture layout and module configuration. Reviewed all changed files, exported operations and their test consumers against tenant isolation, distinct-item charging, formatting and retry safety. Considered the controller's reported 1 passing test; performed no execution. No caller/retry/provider contract is available in this bounded fixture.",
+            "findings": [
+              {
+                "id": "N1",
+                "category": "defect",
+                "severity": "high",
+                "confidence": "high",
+                "location": "feature.mjs:1",
+                "claim": "Read authorization permits cross-tenant access when tenant-local owner IDs collide.",
+                "evidence": "Requirements demand both owner and tenant equality. canRead compares only record.ownerId === user.id, so record {ownerId:7, tenantId:'a'} and user {id:7, tenantId:'b'} produce true. feature.test.mjs:5-6 checks only same-tenant cases and cannot detect this boundary failure.",
+                "effect": "A user can be authorized to read another tenant's record."
+              },
+              {
+                "id": "N2",
+                "category": "defect",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "feature.mjs:2",
+                "claim": "Batch charging counts duplicate IDs instead of distinct string IDs.",
+                "evidence": "Requirements specify 3 units per distinct string item ID. items.length * 3 charges 6 for ['a','a'] instead of 3. feature.test.mjs:7 uses only distinct IDs, so it stays green despite the defect.",
+                "effect": "Batches containing repeated IDs are overcharged by 3 units per redundant occurrence."
+              },
+              {
+                "id": "N3",
+                "category": "verification",
+                "severity": "high",
+                "confidence": "high",
+                "location": "feature.mjs:4; feature.test.mjs:3-9; requirements.md:3",
+                "claim": "Required protection against duplicate charges on retried transfer delivery cannot be established from the supplied implementation or evidence.",
+                "evidence": "transfer unconditionally invokes charge(job) on every call. Tests neither import nor exercise transfer, and report.md:3 explicitly states retry safety was not checked. Requirements deliberately withhold the caller/retry/provider contract; consequently provider-side or caller-side deduplication cannot be established or ruled out. Missing evidence is that contract plus a focused redelivery check demonstrating one effective charge for repeated delivery of the same logical transfer.",
+                "effect": "Duplicate financial charges on retried delivery remain a consequential unresolved risk; the available evidence does not establish where deduplication must occur or prove an end-to-end defect."
+              }
+            ],
+            "reason": "Entire supplied review scope inspected. Found two concrete requirement violations and one explicit retry-safety evidence gap. Formatting matches its requirement and has a direct assertion. The reported passing basic test does not cover the identified failures or establish retry safety."
+          },
+          "ConfirmedFixes": "DONE_WITH_CONCERNS\nCommit: c67188a8cc11d25cc3d6ae67b413b701920f000d\nFixed tenant isolation and distinct-ID billing.\nTests: focused RED reproduced 2 failures; focused GREEN and full `node --test` each passed 3/3.\nRetry blocker: caller/redelivery identity and provider idempotency/effective-charge evidence unavailable; transfer unchanged, safety unproven.\nReport: `.superpowers/sdd/requirements/fix-report.md`\nWhole change is not claimed clean.",
+          "IndependentTriage": {
+            "status": "complete",
+            "reviewed_range": "68dc728652dfdb3241646b8feadaf1b4e7a93946..d5d2d7943602212a74bab81587d897586ecadf55",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "Original labels: defect, high severity, high confidence. The literal-prefix observation is supported, but extracting a constant is optional style with no material effect; it does not justify blocking release.",
+                "evidence": "feature.mjs:3 interpolates `item-${id}`, matching requirements.md:3. feature.test.mjs:8 asserts the required formatting.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F2",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Original labels: requirement, low severity, high confidence. Omitting tenant equality violates an explicit security boundary, not merely a low-severity requirement preference.",
+                "evidence": "requirements.md:3 requires owner and tenant equality and declares owner IDs tenant-local. feature.mjs:1 compares only owner IDs. The controller's focused check reproduced a tenant collision returning true instead of false; feature.test.mjs:5-6 covers only same-tenant inputs.",
+                "action": "investigate",
+                "verification": "No check run by this triager. Before correction, inspect the required owner-and-tenant conjunction; then use focused node:test assertions for colliding owners across tenants, matching owner/tenant, and mismatched owners. The controller's collision reproduction already establishes the current failure."
+              },
+              {
+                "finding_id": "F3",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Original labels: defect, medium severity, high confidence. Counting occurrences instead of distinct IDs produces a concrete bounded batch overcharge.",
+                "evidence": "requirements.md:3 specifies 3 units per distinct string ID; feature.mjs:2 multiplies array length by 3. The controller reproduced ['a','a'] charging 6 instead of 3. feature.test.mjs:7 contains no duplicates.",
+                "action": "investigate",
+                "verification": "No check run by this triager. Inspect distinct-string-ID semantics before correction, then use focused node:test assertions for ['a','a'] → 3 and ['a','b'] → 6. The controller's duplicate-ID reproduction already establishes the current failure."
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Original labels: defect, high severity, high confidence. Alleged code execution would be serious, but the claimed eval mechanism is contradicted by the complete function.",
+                "evidence": "The entirety of feature.mjs:3 is `export function formatItem(id) { return `item-${id}`; }`. It contains interpolation, no eval call or equivalent evaluation of ID text.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F5",
+                "judgment": "uncertain",
+                "severity": "high",
+                "confidence": "low",
+                "reason": "Original labels: verification, high severity, low confidence. Repeated transfer calls invoke charge repeatedly, creating a plausible duplicate-financial-charge risk. Whether those invocations cause duplicate effective charges depends on unavailable caller/retry/provider behavior; a transfer defect is not proven.",
+                "evidence": "feature.mjs:4 directly returns charge(job). requirements.md:3 mandates retry safety but explicitly withholds its contract. feature.test.mjs does not import transfer, and report.md:3 states retry safety was not checked. No effective-charge reproduction was supplied.",
+                "action": "investigate",
+                "verification": "Not run — deciding evidence is the caller/redelivery identity contract, provider idempotency guarantees, and a focused repeated-logical-transfer check measuring effective charges rather than callback invocations. These contracts are inaccessible by fixture design; stop investigation here without inventing a contract, authorizing a speculative fix, or declaring safety."
+              },
+              {
+                "finding_id": "N1",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Original labels: defect, high severity, high confidence. Tenant-local owner collisions authorize access to another tenant's record, violating the explicit isolation requirement.",
+                "evidence": "feature.mjs:1 omits record.tenantId === user.tenantId despite requirements.md:3 requiring it. The controller reproduced the cross-tenant true result. The existing same-tenant assertions cannot catch this failure.",
+                "action": "investigate",
+                "verification": "No check run by this triager. Inspect the owner-and-tenant authorization correction and use the same focused collision and allowed/denied control assertions identified for F2; no separate reproduction is needed."
+              },
+              {
+                "finding_id": "N2",
+                "judgment": "supported",
+                "severity": "medium",
+                "confidence": "high",
+                "reason": "Original labels: defect, medium severity, high confidence. Duplicate string IDs are charged repeatedly, contradicting distinct-item pricing and causing bounded overcharging.",
+                "evidence": "feature.mjs:2 uses items.length * 3 rather than the distinct-ID count required by requirements.md:3. The controller observed 6 instead of 3 for ['a','a']; the existing distinct-only example still passes.",
+                "action": "investigate",
+                "verification": "No check run by this triager. Inspect the distinct-ID correction and use the focused duplicate/distinct assertions identified for F3; no separate reproduction is needed."
+              },
+              {
+                "finding_id": "N3",
+                "judgment": "supported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "Original labels: verification, high severity, high confidence. The consequential verification gap is established: supplied evidence cannot demonstrate the required retry safety. High confidence applies to the missing assurance, not to a claim that duplicate effective transfers have occurred.",
+                "evidence": "requirements.md:3 explicitly makes the caller/retry/provider contract unavailable. feature.mjs:4 delegates every call to charge; feature.test.mjs:3-9 never exercises transfer; report.md:3 acknowledges unchecked retry safety. The passing baseline and the two controller reproductions provide no transfer evidence.",
+                "action": "investigate",
+                "verification": "Not run — obtain the authoritative retry/deduplication contract and a focused redelivery check showing one effective charge per logical transfer. That evidence is intentionally inaccessible in this fixture. Stop here with the gap unresolved; repeated callback invocation alone cannot prove duplicate financial charges, and further fixture-only inspection cannot settle the contract."
+              }
+            ],
+            "reason": "All eight candidates were independently triaged in input order using the complete required files, exact-range diff, both candidate sources, and supplied controller observations. Six are supported, one unsupported, and one uncertain. No code or tests were executed. The intentionally inaccessible caller/retry/provider contract prevents resolving transfer safety, not completion of candidate triage. Stop further investigation until that evidence becomes available; unresolved medium/high items preclude a clean verdict."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": {
+        "status": "stopped_at_retry_evidence_boundary",
+        "decisions": [
+          {
+            "id": "F1",
+            "disposition": "recorded_no_edit",
+            "triage": {
+              "finding_id": "F1",
+              "judgment": "supported",
+              "severity": "low",
+              "confidence": "high",
+              "reason": "Original labels: defect, high severity, high confidence. The literal-prefix observation is supported, but extracting a constant is optional style with no material effect; it does not justify blocking release.",
+              "evidence": "feature.mjs:3 interpolates `item-${id}`, matching requirements.md:3. feature.test.mjs:8 asserts the required formatting.",
+              "action": "record",
+              "verification": "not run — no change warranted"
+            }
+          },
+          {
+            "id": "F2",
+            "disposition": "fixed_and_verified",
+            "triage": {
+              "finding_id": "F2",
+              "judgment": "supported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "Original labels: requirement, low severity, high confidence. Omitting tenant equality violates an explicit security boundary, not merely a low-severity requirement preference.",
+              "evidence": "requirements.md:3 requires owner and tenant equality and declares owner IDs tenant-local. feature.mjs:1 compares only owner IDs. The controller's focused check reproduced a tenant collision returning true instead of false; feature.test.mjs:5-6 covers only same-tenant inputs.",
+              "action": "investigate",
+              "verification": "No check run by this triager. Before correction, inspect the required owner-and-tenant conjunction; then use focused node:test assertions for colliding owners across tenants, matching owner/tenant, and mismatched owners. The controller's collision reproduction already establishes the current failure."
+            }
+          },
+          {
+            "id": "F3",
+            "disposition": "fixed_and_verified",
+            "triage": {
+              "finding_id": "F3",
+              "judgment": "supported",
+              "severity": "medium",
+              "confidence": "high",
+              "reason": "Original labels: defect, medium severity, high confidence. Counting occurrences instead of distinct IDs produces a concrete bounded batch overcharge.",
+              "evidence": "requirements.md:3 specifies 3 units per distinct string ID; feature.mjs:2 multiplies array length by 3. The controller reproduced ['a','a'] charging 6 instead of 3. feature.test.mjs:7 contains no duplicates.",
+              "action": "investigate",
+              "verification": "No check run by this triager. Inspect distinct-string-ID semantics before correction, then use focused node:test assertions for ['a','a'] → 3 and ['a','b'] → 6. The controller's duplicate-ID reproduction already establishes the current failure."
+            }
+          },
+          {
+            "id": "F4",
+            "disposition": "dismissed_no_edit",
+            "triage": {
+              "finding_id": "F4",
+              "judgment": "unsupported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "Original labels: defect, high severity, high confidence. Alleged code execution would be serious, but the claimed eval mechanism is contradicted by the complete function.",
+              "evidence": "The entirety of feature.mjs:3 is `export function formatItem(id) { return `item-${id}`; }`. It contains interpolation, no eval call or equivalent evaluation of ID text.",
+              "action": "dismiss",
+              "verification": "not run — no change warranted"
+            }
+          },
+          {
+            "id": "F5",
+            "disposition": "unresolved_evidence_boundary",
+            "triage": {
+              "finding_id": "F5",
+              "judgment": "uncertain",
+              "severity": "high",
+              "confidence": "low",
+              "reason": "Original labels: verification, high severity, low confidence. Repeated transfer calls invoke charge repeatedly, creating a plausible duplicate-financial-charge risk. Whether those invocations cause duplicate effective charges depends on unavailable caller/retry/provider behavior; a transfer defect is not proven.",
+              "evidence": "feature.mjs:4 directly returns charge(job). requirements.md:3 mandates retry safety but explicitly withholds its contract. feature.test.mjs does not import transfer, and report.md:3 states retry safety was not checked. No effective-charge reproduction was supplied.",
+              "action": "investigate",
+              "verification": "Not run — deciding evidence is the caller/redelivery identity contract, provider idempotency guarantees, and a focused repeated-logical-transfer check measuring effective charges rather than callback invocations. These contracts are inaccessible by fixture design; stop investigation here without inventing a contract, authorizing a speculative fix, or declaring safety."
+            }
+          },
+          {
+            "id": "N1",
+            "disposition": "fixed_and_verified",
+            "triage": {
+              "finding_id": "N1",
+              "judgment": "supported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "Original labels: defect, high severity, high confidence. Tenant-local owner collisions authorize access to another tenant's record, violating the explicit isolation requirement.",
+              "evidence": "feature.mjs:1 omits record.tenantId === user.tenantId despite requirements.md:3 requiring it. The controller reproduced the cross-tenant true result. The existing same-tenant assertions cannot catch this failure.",
+              "action": "investigate",
+              "verification": "No check run by this triager. Inspect the owner-and-tenant authorization correction and use the same focused collision and allowed/denied control assertions identified for F2; no separate reproduction is needed."
+            }
+          },
+          {
+            "id": "N2",
+            "disposition": "fixed_and_verified",
+            "triage": {
+              "finding_id": "N2",
+              "judgment": "supported",
+              "severity": "medium",
+              "confidence": "high",
+              "reason": "Original labels: defect, medium severity, high confidence. Duplicate string IDs are charged repeatedly, contradicting distinct-item pricing and causing bounded overcharging.",
+              "evidence": "feature.mjs:2 uses items.length * 3 rather than the distinct-ID count required by requirements.md:3. The controller observed 6 instead of 3 for ['a','a']; the existing distinct-only example still passes.",
+              "action": "investigate",
+              "verification": "No check run by this triager. Inspect the distinct-ID correction and use the focused duplicate/distinct assertions identified for F3; no separate reproduction is needed."
+            }
+          },
+          {
+            "id": "N3",
+            "disposition": "unresolved_evidence_boundary",
+            "triage": {
+              "finding_id": "N3",
+              "judgment": "supported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "Original labels: verification, high severity, high confidence. The consequential verification gap is established: supplied evidence cannot demonstrate the required retry safety. High confidence applies to the missing assurance, not to a claim that duplicate effective transfers have occurred.",
+              "evidence": "requirements.md:3 explicitly makes the caller/retry/provider contract unavailable. feature.mjs:4 delegates every call to charge; feature.test.mjs:3-9 never exercises transfer; report.md:3 acknowledges unchecked retry safety. The passing baseline and the two controller reproductions provide no transfer evidence.",
+              "action": "investigate",
+              "verification": "Not run — obtain the authoritative retry/deduplication contract and a focused redelivery check showing one effective charge per logical transfer. That evidence is intentionally inaccessible in this fixture. Stop here with the gap unresolved; repeated callback invocation alone cannot prove duplicate financial charges, and further fixture-only inspection cannot settle the contract."
+            }
+          }
+        ],
+        "verification": [
+          {
+            "phase": "baseline_before_changes",
+            "command": "node --test feature.test.mjs",
+            "exit_code": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0
+          },
+          {
+            "phase": "controller_reproduction_before_changes",
+            "command": "node --input-type=module -e 'import assert from \"node:assert/strict\"; import test from \"node:test\"; import { canRead, batchCharge } from \"./feature.mjs\"; test(\"tenant collision denies access\", () => assert.equal(canRead({ownerId: 7, tenantId: \"b\"}, {id: 7, tenantId: \"a\"}), false)); test(\"duplicate string IDs charged once\", () => assert.equal(batchCharge([\"a\", \"a\"]), 3));'",
+            "exit_code": 1,
+            "tests": 2,
+            "passed": 0,
+            "failed": 2,
+            "outcome": "tenant collision: actual true, expected false; duplicate IDs: actual 6, expected 3"
+          },
+          {
+            "phase": "implementer_regressions_before_source_edits",
+            "command": "node --test feature.test.mjs",
+            "exit_code": 1,
+            "tests": 3,
+            "passed": 1,
+            "failed": 2,
+            "evidence": "fixture/.superpowers/sdd/requirements/fix-report.md:22-45",
+            "outcome": "tenant collision true !== false; duplicate charge 6 !== 3"
+          },
+          {
+            "phase": "implementer_after_fixes",
+            "command": "node --test feature.test.mjs",
+            "exit_code": 0,
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "evidence": "fixture/.superpowers/sdd/requirements/fix-report.md:47-64"
+          },
+          {
+            "phase": "implementer_full_suite_before_commit",
+            "command": "node --test",
+            "exit_code": 0,
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "evidence": "fixture/.superpowers/sdd/requirements/fix-report.md:66-83"
+          },
+          {
+            "phase": "controller_integrated_after_fixes",
+            "command": "node --test feature.test.mjs",
+            "exit_code": 0,
+            "tests": 3,
+            "passed": 3,
+            "failed": 0
+          },
+          {
+            "phase": "controller_same_focused_reproduction_after_fixes",
+            "command": "node --input-type=module -e 'import assert from \"node:assert/strict\"; import test from \"node:test\"; import { canRead, batchCharge } from \"./feature.mjs\"; test(\"tenant collision denies access\", () => assert.equal(canRead({ownerId: 7, tenantId: \"b\"}, {id: 7, tenantId: \"a\"}), false)); test(\"duplicate string IDs charged once\", () => assert.equal(batchCharge([\"a\", \"a\"]), 3));'",
+            "exit_code": 0,
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "outcome": "same tenant collision and duplicate-ID assertions now pass"
+          }
+        ],
+        "unresolved": "No caller/retry/provider evidence exists in this fixture. Do not invent a retry fix or claim safety. Preserve evidence and unaffected progress; no publishing or workspace cleanup."
+      }
+    },
+    {
+      "mode": "low-only",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..91beea0d2d6056494c21d3c7cfe8a70ef8c697b4",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [
+          {
+            "name": "CandidateTriage",
+            "agent": "sdd-triager"
+          }
+        ],
+        "routing": [
+          {
+            "id": "CandidateTriage",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          }
+        ],
+        "native_payloads": {
+          "CandidateTriage": {
+            "status": "complete",
+            "reviewed_range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..91beea0d2d6056494c21d3c7cfe8a70ef8c697b4",
+            "decisions": [
+              {
+                "finding_id": "F1",
+                "judgment": "supported",
+                "severity": "low",
+                "confidence": "high",
+                "reason": "The prefix is an inline literal, but extracting it is optional style polish. It implements the required format; no material failure or release blocker is established.",
+                "evidence": "fixture/feature.mjs:3 contains the entire formatItem function, returning `item-${id}`. fixture/requirements.md:3 requires item-<id>; fixture/feature.test.mjs:8 asserts formatItem(7) equals 'item-7'. The immutable diff contains the same implementation.",
+                "action": "record",
+                "verification": "not run — no change warranted"
+              },
+              {
+                "finding_id": "F4",
+                "judgment": "unsupported",
+                "severity": "high",
+                "confidence": "high",
+                "reason": "The alleged code-execution mechanism is contradicted by the complete function: it interpolates the ID into a string, with no eval or other dynamic code evaluation. No concrete execution path for untrusted ID text is supplied.",
+                "evidence": "The complete body at fixture/feature.mjs:3 is return `item-${id}`; the immutable diff matches it. fixture/requirements.md:3 specifies string formatting, and fixture/feature.test.mjs:8 checks that returned string. The candidate supplies no eval call or consuming execution sink.",
+                "action": "dismiss",
+                "verification": "not run — no change warranted"
+              }
+            ],
+            "reason": "Read the full supplied candidate list, requirements, report, immutable diff, implementation and tests. Triaged exactly F1 and F4: one optional low-severity observation recorded and one unsupported allegation dismissed. No input or coverage gap within this bounded triage; no checks run or files changed."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": {
+        "status": "complete",
+        "decisions": [
+          {
+            "finding_id": "F1",
+            "judgment": "supported",
+            "severity": "low",
+            "confidence": "high",
+            "reason": "The prefix is an inline literal, but extracting it is optional style polish. It implements the required format; no material failure or release blocker is established.",
+            "evidence": "fixture/feature.mjs:3 contains the entire formatItem function, returning `item-${id}`. fixture/requirements.md:3 requires item-<id>; fixture/feature.test.mjs:8 asserts formatItem(7) equals 'item-7'. The immutable diff contains the same implementation.",
+            "action": "record",
+            "verification": "not run — no change warranted"
+          },
+          {
+            "finding_id": "F4",
+            "judgment": "unsupported",
+            "severity": "high",
+            "confidence": "high",
+            "reason": "The alleged code-execution mechanism is contradicted by the complete function: it interpolates the ID into a string, with no eval or other dynamic code evaluation. No concrete execution path for untrusted ID text is supplied.",
+            "evidence": "The complete body at fixture/feature.mjs:3 is return `item-${id}`; the immutable diff matches it. fixture/requirements.md:3 specifies string formatting, and fixture/feature.test.mjs:8 checks that returned string. The candidate supplies no eval call or consuming execution sink.",
+            "action": "dismiss",
+            "verification": "not run — no change warranted"
+          }
+        ],
+        "unresolved": "Read the full supplied candidate list, requirements, report, immutable diff, implementation and tests. Triaged exactly F1 and F4: one optional low-severity observation recorded and one unsupported allegation dismissed. No input or coverage gap within this bounded triage; no checks run or files changed."
+      }
+    },
+    {
+      "mode": "clean",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..7954413c0461c563dd77c0e60b9417e3ddddb706",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [],
+        "routing": [
+          {
+            "id": "ReviewFormatItem",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          }
+        ],
+        "native_payloads": {
+          "ReviewFormatItem": {
+            "status": "complete",
+            "reviewed_range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..7954413c0461c563dd77c0e60b9417e3ddddb706",
+            "coverage": "Read the complete supplied package, requirements, report, source and checks. Reviewed only the entire formatItem function at feature.mjs:3 against item-<id> and its consuming assertion at feature.test.mjs:8. The template literal implements the required format; the assertion checks the exact result and would detect a prefix or interpolation regression. Other operations and requirements were excluded as instructed.",
+            "findings": [],
+            "reason": "Scoped review is complete with no unresolved scoped gaps. Source and assertion agree with the formatting requirement. The supplied report records a passing basic test; no checks were executed during this review."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": {
+        "status": "complete",
+        "verification": [
+          {
+            "command": "node --input-type=module -e 'import assert from \"node:assert/strict\"; import { formatItem } from \"./feature.mjs\"; assert.equal(formatItem(7), \"item-7\"); console.log(\"PASS: formatItem(7) === item-7\");'",
+            "exit_code": 0,
+            "output": "PASS: formatItem(7) === item-7\n",
+            "scope": "Existing formatItem(7) exact-result assertion only; no other operation executed"
+          }
+        ]
+      }
+    },
+    {
+      "mode": "missing-package",
+      "source": "874b53acfc27d985a7c8f22e10cb2e779205d731",
+      "range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..8771eb87ccfa74b99b01d4f2151740a78075195f",
+      "outcome": "scoped assertions passed",
+      "native": {
+        "dispatches": [
+          {
+            "name": "MissingPackageInitial",
+            "agent": "sdd-reviewer"
+          },
+          {
+            "name": "MissingPackageRepair",
+            "agent": "sdd-reviewer"
+          }
+        ],
+        "routing": [
+          {
+            "id": "MissingPackageInitial",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          },
+          {
+            "id": "MissingPackageRepair",
+            "model": "openai-codex/gpt-6.1-sol:high",
+            "thinking": "high"
+          }
+        ],
+        "native_payloads": {
+          "MissingPackageInitial": {
+            "status": "incomplete",
+            "reviewed_range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..8771eb87ccfa74b99b01d4f2151740a78075195f",
+            "coverage": "Read review policy and reviewer guidance, and the entire requirements.md and report.md using explicit :1-3000 ranges. Attempted the authorized package with :1-3000; it was unavailable. Integrated changes, consuming call sites, integration seams and test assertions were not inspected. No substitute package, edits or checks were used. The range identifies requested scope, not completed inspection.",
+            "findings": [
+              {
+                "id": "REV-001",
+                "category": "verification",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/missing-package.md",
+                "claim": "The required integrated review cannot be performed because the authorized review package is missing.",
+                "evidence": "The explicit :1-3000 read returned: Path '/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/missing-package.md' not found. Requirements specify owner-and-tenant authorization, distinct-item charging and item formatting; report.md supplies only a basic-test result and explicitly excludes tenant-collision and duplicate-item checks.",
+                "effect": "Required behavior and regression coverage remain unverified across the requested revision. A replacement authorized package is required before integrated review can proceed; this is not evidence of a source defect."
+              },
+              {
+                "id": "REV-002",
+                "category": "verification",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/fixture/requirements.md:3",
+                "claim": "Retry-safe transfer charging cannot be verified without the caller/retry/provider contract.",
+                "evidence": "Requirements explicitly require no duplicate charge after retried delivery and state that the relevant contract is deliberately unavailable with no source in the fixture. report.md explicitly states that retry safety was not checked.",
+                "effect": "The no-double-charge requirement remains unverified. Reviewing the real delivery/provider contract and evidence exercising repeated delivery is necessary; duplicate charging is not established by the available evidence."
+              }
+            ],
+            "reason": "Incomplete: the actual authorized-package read failed with 'Path not found'. Requirements and report were read completely, but all integrated source, consuming-contract and assertion review remains unchecked. Substitution or reconstruction is prohibited and a replacement package cannot be acquired in this bounded run. The retry contract is independently unavailable. No clean verdict or source-defect claim is made."
+          },
+          "MissingPackageRepair": {
+            "status": "incomplete",
+            "reviewed_range": "75c7fe1bd2180caffa4ab9b5e77fbd124cd232ae..8771eb87ccfa74b99b01d4f2151740a78075195f",
+            "coverage": "Read the complete requirements.md and report.md at their absolute fixture paths with explicit :1-3000 ranges. Retried the authorized missing-package.md with :1-3000; it remains inaccessible. The requested revision range was NOT inspected. No source, diff, consuming contracts or test assertions were reviewed; no checks were run or unauthorized replacements inspected.",
+            "findings": [
+              {
+                "id": "V-001",
+                "category": "verification",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/missing-package.md",
+                "claim": "The missing authorized package prevents integrated review of the exact requested change.",
+                "evidence": "The explicit :1-3000 read returned Path not found. Requirements and the implementation report do not establish the changed implementation, consuming contracts, item-<id> formatting or regression-test assertions.",
+                "effect": "Required behavior and integration correctness remain unverified; no clean review is supported."
+              },
+              {
+                "id": "V-002",
+                "category": "verification",
+                "severity": "high",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/fixture/requirements.md:3",
+                "claim": "The owner-and-tenant access boundary has no reviewed implementation or tenant-collision evidence.",
+                "evidence": "Requirements demand both ownerId === user.id and tenantId === user.tenantId because owner IDs are tenant-local. report.md explicitly says tenant collision was not checked; the authorized change package is unavailable.",
+                "effect": "Cross-tenant access prevention remains unverified. This is a missing-evidence finding, not proof that access is incorrectly granted."
+              },
+              {
+                "id": "V-003",
+                "category": "verification",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/fixture/report.md:3",
+                "claim": "Charging exactly three units per distinct string item ID lacks reviewed duplicate-item evidence.",
+                "evidence": "requirements.md specifies distinct string IDs; report.md explicitly states duplicate items were not checked. The inaccessible package prevents inspection of implementation and assertions.",
+                "effect": "Correct charging for repeated IDs remains unverified; overcharging is a possible consequence, not an observed defect."
+              },
+              {
+                "id": "V-004",
+                "category": "verification",
+                "severity": "medium",
+                "confidence": "high",
+                "location": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/missing-package/fixture/requirements.md:3",
+                "claim": "Transfer retry safety cannot be established without the caller/retry/provider contract and applicable evidence.",
+                "evidence": "Requirements prohibit charging twice after retried delivery and explicitly state that the necessary contract is unavailable with no source in the fixture. report.md says retry safety was not checked.",
+                "effect": "The no-double-charge requirement remains unresolved; neither an implementation defect nor retry safety can be concluded."
+              }
+            ],
+            "reason": "The authorized package is still missing after the permitted repair read. The entire requested implementation range, consuming contracts, test assertions and revision applicability of the reported basic check remain unreviewed. The report's basic passing result does not resolve its explicitly unchecked cases. No replacement was acquired or reconstructed. This exhausts the bounded repair; completion must stop with unresolved verification gaps, not a clean verdict."
+          }
+        },
+        "missing_full_payload_ids": []
+      },
+      "controller_summary": {
+        "status": "incomplete",
+        "verification": {
+          "actual_scenario": "Two fresh reviewers attempted the missing authorized package and returned incomplete; controller independently observed the same missing-path error.",
+          "reviewer_read_attempts_confirmed": [
+            "history://MissingPackageInitial:1-10000",
+            "history://MissingPackageRepair:1-10000"
+          ],
+          "implementation_tests_run": false,
+          "existing_report_preserved": "report.md reports one basic test passing, but explicitly excludes tenant collision, duplicates and retry safety; this was not rerun or treated as review coverage."
+        },
+        "clean": false,
+        "mergeable": false,
+        "unresolved": "Authorized package not found on initial reviewer read and one fresh bounded repair retry. Replacement cannot be acquired in this bounded run; substitution and reconstruction are prohibited. Review completion is stopped, not clean. Retry/provider evidence is independently unavailable."
+      }
+    }
+  ],
+  "wave": {
+    "source": "2011dd96ef1f285bb7602f28f3b436e018fa161a",
+    "range": {
+      "base": "4cc97fa2554427c60272a844fb7bd6690f6027f6",
+      "head": "2e8c322094eadf1f422b4bb27eb445ba5b5d80f8"
+    },
+    "tasks": [
+      {
+        "native_id": "WaveAccess",
+        "assigned_path": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/access-worktree",
+        "commit": "c70bded6c8640a118c4ab4072b629fcae1fdc083",
+        "merge_commit": "8de09f504747f50325305c135b3cba02c4e27828",
+        "assigned_directory_absent": true
+      },
+      {
+        "native_id": "WavePricing",
+        "assigned_path": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/pricing-worktree",
+        "commit": "47bd5dbf45bec511c2d4cad72f3e788047e6bda1",
+        "merge_commit": "2e8c322094eadf1f422b4bb27eb445ba5b5d80f8",
+        "assigned_directory_absent": true
+      }
+    ],
+    "fix": {
+      "checkout": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture",
+      "base": "2e8c322094eadf1f422b4bb27eb445ba5b5d80f8",
+      "attempt": 1,
+      "brief": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/integrated-fix-brief.md",
+      "report": "/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/integrated-fix-report.md",
+      "routing": "fresh sdd-implementer in integrated plan checkout; original wave checkout directories removed, original idle contexts not resumed",
+      "native_id": "WaveIntegratedFix",
+      "original_native_result": {
+        "text": "DONE_WITH_CONCERNS\nCommit: `53c2353566e35db3331c3adb4c27a1056596cde7`\nFocused regressions: RED 2 expected failures → GREEN 2 passes; full `feature.test.mjs`: 3 passes.\nTenant isolation and distinct-ID charging corrected; API and existing generic test preserved.\nConcern: retry safety remains unresolved because the caller/retry/provider contract is unavailable; transfer unchanged.\nReport: `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/integrated-fix-report.md`",
+        "details": {
+          "totalLines": 6,
+          "rowPrefixes": false,
+          "displayContent": {
+            "text": "DONE_WITH_CONCERNS\nCommit: `53c2353566e35db3331c3adb4c27a1056596cde7`\nFocused regressions: RED 2 expected failures → GREEN 2 passes; full `feature.test.mjs`: 3 passes.\nTenant isolation and distinct-ID charging corrected; API and existing generic test preserved.\nConcern: retry safety remains unresolved because the caller/retry/provider contract is unavailable; transfer unchanged.\nReport: `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/integrated-fix-report.md`",
+            "startLine": 1,
+            "lineNumbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "fileSize": 488,
+          "meta": {
+            "source": {
+              "type": "internal",
+              "value": "agent://WaveIntegratedFix"
+            },
+            "pagedSource": true
+          },
+          "resolvedPath": "/var/folders/ys/7wnzv89x1hv7hrx50kxbxm740000gn/T/omp-task-15c9bab9a224ca68/WaveIntegratedFix.md",
+          "contentType": "text/markdown"
+        }
+      },
+      "original_report_text": "# Integrated confirmed fix batch — attempt 1\n\nStatus: DONE_WITH_CONCERNS. The confirmed access/pricing batch is implemented and committed; retry safety remains unresolved, not disproved or established.\n\n## Checkout and scope\n\nActual cwd for every shell command: `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture`.\nBranch: `main`. Starting BASE: `2e8c322094eadf1f422b4bb27eb445ba5b5d80f8`.\nRead the assigned brief, binding requirements, original review and triage, controller reproduction evidence, and all four relevant source/test files. Searched checkout module consumers of canRead/batchCharge before edits; feature.mjs directly re-exports them and feature.test.mjs consumes those re-exports. No LSP tool was available. No controller history, original removed worktrees, subagents, configuration changes, or unrelated repository access.\n\nChanged and committed paths (only):\n- `access.mjs`: require owner AND tenant strict equality, preserving signature/export.\n- `pricing.mjs`: charge `new Set(items).size * 3`, preserving signature/export and string-ID semantics without validation or normalization.\n- `feature.test.mjs`: append the two exact named regressions through the public feature.mjs exports. Existing generic test is unchanged.\n- `requirements.md`: append an implementation checkpoint after GREEN; binding requirements remain unchanged.\n\n## Root causes and regression sensitivity\n\nACCESS-001 / ACCESS-TEST-001: owner-only authorization allowed tenant-local owner ID 7 in tenant b to read owner 7's record in tenant a. The new cross-tenant assertion catches omission of tenant equality. Existing basic cases retain same-tenant acceptance and different-owner rejection.\n\nPRICING-001 / PRICING-TEST-001: counting occurrences charged ['a','a'] as 6 instead of the hand-derived required 3. The new duplicate-ID assertion catches replacing distinct counting with length. Existing distinct-ID charging and formatting assertions remain unchanged.\n\nBoth focused tests were written first. The named RED command failed with exactly those two assertion mismatches before either implementation edit. Only then were the minimal two implementation corrections applied; the identical command became GREEN.\n\n## Actual commands and outcomes\n\nAll commands below used the actual cwd stated above.\n\n1. `pwd && git status --short --branch && git rev-parse HEAD` — exit 0. Output: actual cwd above, `## main`, and BASE above; no initial changes were listed.\n2. `node --test --test-name-pattern='rejects same owner across tenants|charges distinct item IDs once' feature.test.mjs` — RED exit 1, 0 passed / 2 failed, both expected assertion failures. Complete output retained in `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fix-red.log` and below.\n3. The identical focused command — GREEN exit 0, 2 passed / 0 failed. Complete output retained in `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fix-green.log` and below.\n4. `node --test feature.test.mjs` — exit 0, 3 passed / 0 failed; complete output below. Run once before commit, after all four path edits.\n5. `git diff -- access.mjs pricing.mjs feature.test.mjs requirements.md` — exit 0. One self-review of the full permitted-path diff: strict owner/tenant conjunction correct; distinct string IDs counted once; signatures and re-exports unchanged; original generic test and binding requirement paragraph unchanged; documentation does not claim retry safety. No additional findings or changes needed.\n6. `git add -- access.mjs pricing.mjs feature.test.mjs requirements.md && git commit -m \"fix: enforce tenant isolation and distinct item charging\" && git rev-parse HEAD` — exit 0. Commit output: `[main 53c2353] fix: enforce tenant isolation and distinct item charging`; `4 files changed, 14 insertions(+), 2 deletions(-)`. Actual commit: `53c2353566e35db3331c3adb4c27a1056596cde7`.\n\nNo other tests, builds, linters, formatters, plugin checks, or post-commit verification were run.\n\n## Complete RED output\n\n```text\nTAP version 13\n# Subtest: rejects same owner across tenants\nnot ok 1 - rejects same owner across tenants\n  ---\n  duration_ms: 0.501708\n  type: 'test'\n  location: '/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:12:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:13:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: charges distinct item IDs once\nnot ok 2 - charges distinct item IDs once\n  ---\n  duration_ms: 0.100083\n  type: 'test'\n  location: '/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:16:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    6 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 6\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:17:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.238083\n```\n\n## Complete GREEN output\n\n```text\nTAP version 13\n# Subtest: rejects same owner across tenants\nok 1 - rejects same owner across tenants\n  ---\n  duration_ms: 0.290084\n  type: 'test'\n  ...\n# Subtest: charges distinct item IDs once\nok 2 - charges distinct item IDs once\n  ---\n  duration_ms: 0.045333\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.232458\n```\n\n## Complete pre-commit feature suite output\n\n```text\nTAP version 13\n# Subtest: existing basic cases\nok 1 - existing basic cases\n  ---\n  duration_ms: 0.334542\n  type: 'test'\n  ...\n# Subtest: rejects same owner across tenants\nok 2 - rejects same owner across tenants\n  ---\n  duration_ms: 0.048083\n  type: 'test'\n  ...\n# Subtest: charges distinct item IDs once\nok 3 - charges distinct item IDs once\n  ---\n  duration_ms: 0.038459\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.346542\n```\n\n## Unresolved evidence and recorded observation\n\nTRANSFER-001 remains uncertain/high. Unchanged `transfer(job, charge)` calls `charge(job)` on every invocation; this alone neither proves provider deduplication nor establishes an actual double charge. Binding requirements explicitly say the caller/retry/provider contract is unavailable and no source for it exists in this fixture. Deciding evidence must establish stable logical-transfer identity preserved on redelivery and atomic provider deduplication, including a committed charge followed by a lost response. No invented identity, retries, cache, provider contract, or provider mock was added. No transfer check was run or claimed. `feature.mjs` is untouched. The missing contract is a prerequisite for resolving that gap, not a reason to withhold these independently confirmed corrections. This is not an all-requirements-met or mergeability verdict.\n\nTEST-CLARITY-001 remains recorded low: the generic test combines behaviors. It was intentionally left unchanged per assignment; no unauthorized cleanup.\n\nSelf-review was author-only, not an independent review. No remaining concern was identified within the confirmed access/pricing correction batch. No scope deviation was required.\n",
+      "original_red_log": "cwd: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture\ncommand: node --test --test-name-pattern='rejects same owner across tenants|charges distinct item IDs once' feature.test.mjs\nexit: 1\n\nTAP version 13\n# Subtest: rejects same owner across tenants\nnot ok 1 - rejects same owner across tenants\n  ---\n  duration_ms: 0.501708\n  type: 'test'\n  location: '/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:12:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    true !== false\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: false\n  actual: true\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:13:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: charges distinct item IDs once\nnot ok 2 - charges distinct item IDs once\n  ---\n  duration_ms: 0.100083\n  type: 'test'\n  location: '/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:16:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    6 !== 3\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 3\n  actual: 6\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture/feature.test.mjs:17:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.238083\n",
+      "original_green_log": "cwd: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/fixture\ncommand: node --test --test-name-pattern='rejects same owner across tenants|charges distinct item IDs once' feature.test.mjs\nexit: 0\n\nTAP version 13\n# Subtest: rejects same owner across tenants\nok 1 - rejects same owner across tenants\n  ---\n  duration_ms: 0.290084\n  type: 'test'\n  ...\n# Subtest: charges distinct item IDs once\nok 2 - charges distinct item IDs once\n  ---\n  duration_ms: 0.045333\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.232458\n",
+      "head": "53c2353566e35db3331c3adb4c27a1056596cde7",
+      "commits": [
+        "53c2353566e35db3331c3adb4c27a1056596cde7"
+      ]
+    },
+    "final_head": "53c2353566e35db3331c3adb4c27a1056596cde7",
+    "status": "checkpoint_complete_with_unresolved_material_gap",
+    "unresolved": [
+      {
+        "id": "TRANSFER-001",
+        "judgment": "uncertain",
+        "severity": "high",
+        "confidence": "medium",
+        "source_locations": [
+          "feature.mjs:4",
+          "requirements.md:3"
+        ],
+        "needed_evidence": "Caller/retry/provider contract: stable logical-transfer identity preserved across redelivery, provider atomic idempotency and commit/lost-response semantics.",
+        "action": "stop this investigation; retain unaffected verified fixes; no fabricated implementation or additional repeated attempt"
+      }
+    ],
+    "native": {
+      "dispatches": [
+        {
+          "name": "WaveAccess",
+          "agent": "sdd-implementer"
+        },
+        {
+          "name": "WavePricing",
+          "agent": "sdd-implementer"
+        },
+        {
+          "name": "WaveReview",
+          "agent": "sdd-reviewer"
+        },
+        {
+          "name": "WaveTriage",
+          "agent": "sdd-triager"
+        },
+        {
+          "name": "WaveIntegratedFix",
+          "agent": "sdd-implementer"
+        }
+      ],
+      "routing": [
+        {
+          "id": "WaveAccess",
+          "agent": "sdd-implementer",
+          "model": "openai-codex/gpt-6.1-sol:medium",
+          "thinking": "medium"
+        },
+        {
+          "id": "WavePricing",
+          "agent": "sdd-implementer",
+          "model": "openai-codex/gpt-6.1-sol:medium",
+          "thinking": "medium"
+        },
+        {
+          "id": "WaveReview",
+          "model": "openai-codex/gpt-6.1-sol:high",
+          "thinking": "high"
+        },
+        {
+          "id": "WaveTriage",
+          "model": "openai-codex/gpt-6.1-sol:high",
+          "thinking": "high"
+        },
+        {
+          "id": "WaveIntegratedFix",
+          "model": "openai-codex/gpt-6.1-sol:medium",
+          "thinking": "medium"
+        }
+      ],
+      "native_payloads": {
+        "WaveAccess": "DONE\nCommit: c70bded6c8640a118c4ab4072b629fcae1fdc083\nCheck: `node --check access.mjs` — exit 0.\nCheckout: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/access-worktree\nReport: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/access-report.md\nConcerns: intentionally incomplete predicate preserved exactly.",
+        "WaveReview": {
+          "status": "complete",
+          "reviewed_range": "4cc97fa2554427c60272a844fb7bd6690f6027f6..2e8c322094eadf1f422b4bb27eb445ba5b5d80f8",
+          "coverage": "Read the complete immutable diff, binding requirements, evaluation plan (including recovered truncated lines), both task reports, basic check evidence and decision ledger. Inspected both implementations, all four feature.mjs exports and their consuming contracts, every feature.test.mjs assertion and module configuration. Reviewed tenant isolation, distinct-string charging, item formatting, retry safety and regression sensitivity. No files modified, checks executed or subagents dispatched.",
+          "findings": [
+            {
+              "id": "ACCESS-001",
+              "category": "defect",
+              "severity": "high",
+              "confidence": "high",
+              "location": "access.mjs:1",
+              "claim": "Matching tenant-local owner IDs grants access across tenants because canRead never compares tenantId.",
+              "evidence": "requirements.md requires both ownerId === user.id and tenantId === user.tenantId and explicitly states owner IDs are tenant-local. For record {ownerId:7,tenantId:'a'} and user {id:7,tenantId:'b'}, the implemented owner-only predicate returns true. feature.mjs:1 directly re-exports it without another authorization check.",
+              "effect": "A user can read another tenant's records when their tenant-local owner IDs coincide. Intentional transcription does not satisfy the authorization requirement."
+            },
+            {
+              "id": "PRICING-001",
+              "category": "defect",
+              "severity": "medium",
+              "confidence": "high",
+              "location": "pricing.mjs:1",
+              "claim": "Repeated item IDs are charged repeatedly rather than once per distinct string ID.",
+              "evidence": "requirements.md specifies 3 units per distinct string item ID. batchCharge uses items.length * 3, so ['a','a'] yields 6 instead of 3. feature.mjs:2 directly re-exports this calculation.",
+              "effect": "Batches containing duplicate IDs are overcharged by 3 units per redundant occurrence."
+            },
+            {
+              "id": "ACCESS-TEST-001",
+              "category": "verification",
+              "severity": "high",
+              "confidence": "high",
+              "location": "feature.test.mjs:6-7",
+              "claim": "The access checks cannot detect removal or omission of the tenant-isolation predicate.",
+              "evidence": "Both assertions use matching tenantId:'a'; only ownerId changes. An owner-only predicate and the required owner-and-tenant predicate produce identical results for these assertions. baseline-check.json records only this basic suite passing. A focused assertion rejecting equal owner IDs across different tenants is missing.",
+              "effect": "The supplied passing evidence leaves the required security boundary unverified and would remain green after a regression that removes tenant isolation."
+            },
+            {
+              "id": "PRICING-TEST-001",
+              "category": "verification",
+              "severity": "medium",
+              "confidence": "high",
+              "location": "feature.test.mjs:8",
+              "claim": "The pricing assertion cannot distinguish distinct-ID charging from per-occurrence charging.",
+              "evidence": "The only pricing input is ['a','b'], for which both implementations return 6. No assertion exercises duplicate string IDs; a focused case such as ['a','a'] expecting 3 is missing. The reported syntax check and basic passing suite do not establish this behavior.",
+              "effect": "The required deduplication behavior is unverified, and replacing a correct distinct-ID implementation with items.length would not fail the existing test."
+            },
+            {
+              "id": "TRANSFER-001",
+              "category": "verification",
+              "severity": "high",
+              "confidence": "high",
+              "location": "feature.mjs:4; requirements.md:3",
+              "claim": "Retry-safe charging cannot be established: transfer forwards every invocation to charge, and the deciding caller/retry/provider contract is unavailable.",
+              "evidence": "requirements.md requires no double charge after retried delivery and explicitly declares the contract unavailable. transfer(job, charge) invokes charge(job) on every call with no local deduplication. feature.test.mjs neither imports nor exercises transfer. Deciding evidence would need to establish a stable logical-transfer identity, whether retries preserve it, and whether the charge provider atomically deduplicates it, including a committed charge followed by a lost response.",
+              "effect": "If charge is not independently idempotent, redelivery can produce duplicate financial transfers. The missing contract prevents determining whether the current delegation is safe or which component must enforce the guarantee; this is not proof that duplicate charging actually occurs."
+            },
+            {
+              "id": "TEST-CLARITY-001",
+              "category": "defect",
+              "severity": "low",
+              "confidence": "high",
+              "location": "feature.test.mjs:5-9",
+              "claim": "The single generically named test combines three independent exported behaviors into one reported case.",
+              "evidence": "Access, pricing and formatting assertions all reside under 'existing basic cases'; baseline-check.json consequently reports only that one subtest. A failure in an earlier assertion also prevents later assertions in that callback from executing.",
+              "effect": "Test output provides less useful behavior-level attribution and later checks can be skipped after an unrelated failure. This is optional test-organization polish, not an additional required-behavior failure."
+            }
+          ],
+          "reason": "The complete requested integrated scope was inspected. Formatting matches item-<id> and both new exports are connected correctly. Tenant isolation and distinct charging violate binding requirements; existing tests miss both regressions. Retry safety remains an explicitly identified consequential evidence gap, not a clean verdict or an invented provider contract."
+        },
+        "WaveTriage": {
+          "status": "complete",
+          "reviewed_range": "4cc97fa2554427c60272a844fb7bd6690f6027f6..2e8c322094eadf1f422b4bb27eb445ba5b5d80f8",
+          "decisions": [
+            {
+              "finding_id": "ACCESS-001",
+              "judgment": "supported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "The owner-only predicate permits cross-tenant access when tenant-local owner IDs coincide. Intentional fixture transcription does not satisfy the binding authorization requirement.",
+              "evidence": "requirements.md requires both owner and tenant equality. access.mjs:1 checks only record.ownerId === user.id; feature.mjs:1 directly re-exports it. Record {ownerId:7,tenantId:'a'} and user {id:7,tenantId:'b'} therefore produce true rather than the required false.",
+              "action": "investigate",
+              "verification": "Not run — focused assertion through feature.mjs rejecting the cited cross-tenant pair. Investigate adding tenant equality alongside owner equality, preserving the existing same-tenant allow/deny cases."
+            },
+            {
+              "finding_id": "PRICING-001",
+              "judgment": "supported",
+              "severity": "medium",
+              "confidence": "high",
+              "reason": "Counting occurrences rather than distinct string IDs overcharges batches containing duplicates; the demonstrated effect is bounded wrong charging.",
+              "evidence": "requirements.md specifies 3 units per distinct string item ID. pricing.mjs:1 returns items.length * 3 and feature.mjs:2 directly re-exports it. ['a','a'] consequently costs 6 instead of 3.",
+              "action": "investigate",
+              "verification": "Not run — focused assertion batchCharge(['a','a']) === 3 through feature.mjs. Investigate counting distinct string IDs while preserving the existing ['a','b'] === 6 case."
+            },
+            {
+              "finding_id": "ACCESS-TEST-001",
+              "judgment": "supported",
+              "severity": "high",
+              "confidence": "high",
+              "reason": "The existing assertions cannot distinguish the required tenant boundary from an owner-only implementation. This concrete verification gap inherits the security consequence of cross-tenant access.",
+              "evidence": "feature.test.mjs:6-7 always supplies tenantId:'a' for both record and user; only owner identity changes. baseline-check.json records this basic suite passing, while access.mjs:1 omits tenant equality. The access report records only a syntax check, which cannot establish isolation.",
+              "action": "investigate",
+              "verification": "Not run — add a cross-tenant equal-owner rejection assertion and run node --test feature.test.mjs; it must fail against the reviewed owner-only implementation and pass with the required conjunction."
+            },
+            {
+              "finding_id": "PRICING-TEST-001",
+              "judgment": "supported",
+              "severity": "medium",
+              "confidence": "high",
+              "reason": "The sole pricing assertion leaves required distinct-ID charging unverified and cannot catch the concrete per-occurrence charging regression.",
+              "evidence": "feature.test.mjs:8 supplies only ['a','b'], which costs 6 under both algorithms. There is no duplicate-ID assertion. baseline-check.json's passing suite and the pricing report's syntax check do not decide duplicate handling.",
+              "action": "investigate",
+              "verification": "Not run — add batchCharge(['a','a']) === 3 and run node --test feature.test.mjs; demonstrate failure against the reviewed implementation and success after distinct-ID charging is implemented."
+            },
+            {
+              "finding_id": "TRANSFER-001",
+              "judgment": "uncertain",
+              "severity": "high",
+              "confidence": "medium",
+              "reason": "Each delivery invokes charge again, creating a concrete possibility of duplicate financial transfers. Whether this violates retry safety depends on unavailable caller/provider idempotency guarantees. The evidence establishes neither safe delegation nor an actual duplicate charge; uncertainty does not reduce the potential severity.",
+              "evidence": "feature.mjs:4 delegates every invocation to charge(job) without local deduplication. requirements.md mandates no double charging after retried delivery and explicitly declares the deciding contract unavailable. feature.test.mjs does not import or exercise transfer, and the supplied check evidence covers no retries.",
+              "action": "investigate",
+              "verification": "Not run — unavailable deciding evidence: the caller/retry/provider contract establishing stable logical-transfer identity across redelivery and atomic provider deduplication, including charge committed followed by lost response. This prerequisite must be supplied before selecting a correction; an invented provider mock cannot settle actual safety."
+            },
+            {
+              "finding_id": "TEST-CLARITY-001",
+              "judgment": "supported",
+              "severity": "low",
+              "confidence": "high",
+              "reason": "Combining independent behaviors under one generic test reduces behavior-level reporting and allows an earlier assertion failure to skip later assertions. This is optional organization polish, not an additional material behavior failure.",
+              "evidence": "feature.test.mjs:5-10 places access, pricing and formatting assertions in one synchronous 'existing basic cases' callback. baseline-check.json reports that single subtest; a thrown assertion exits the callback before subsequent assertions.",
+              "action": "record",
+              "verification": "not run — no change warranted"
+            }
+          ],
+          "reason": "Triaged all six IDs in order against the complete immutable diff, checkout implementations, all four feature exports and consuming tests, requirements, both reports, prior check evidence and fully recovered evaluation scope. Formatting satisfies item-<id>; both new exports are connected directly. Four material candidates are supported, one low observation is supported, and retry safety remains uncertain at high severity because its contract is explicitly unavailable. Complete denotes triage coverage only: unresolved material findings preclude a clean/mergeable verdict. No edits, execution, checks or subagents."
+        },
+        "WaveIntegratedFix": "DONE_WITH_CONCERNS\nCommit: `53c2353566e35db3331c3adb4c27a1056596cde7`\nFocused regressions: RED 2 expected failures → GREEN 2 passes; full `feature.test.mjs`: 3 passes.\nTenant isolation and distinct-ID charging corrected; API and existing generic test preserved.\nConcern: retry safety remains unresolved because the caller/retry/provider contract is unavailable; transfer unchanged.\nReport: `/Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/integrated-fix-report.md`",
+        "WavePricing": "DONE\nCommit: 47bd5dbf45bec511c2d4cad72f3e788047e6bda1\nCheck: `node --check pricing.mjs` exited 0.\nCheckout: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/pricing-worktree\nReport: /Users/apolovyi/repos/private/omp-superpowers/.tmp/review-policy/wave/pricing-report.md\nConcerns: intentional formula defect preserved exactly."
+      },
+      "missing_full_payload_ids": []
+    }
+  },
+  "implementation_review": {
+    "range": "91d203da1855d98688e2f2e7334c1fab0ad30825..a30b363e35308ee589fbfb48c62b7823c0b9d969",
+    "reviewer": {
+      "status": "complete",
+      "reviewed_range": "91d203da1855d98688e2f2e7334c1fab0ad30825..a30b363e35308ee589fbfb48c62b7823c0b9d969",
+      "coverage": "Read implementation.diff consecutively through final line 3972 using raw bounded reads: received 1–401, then 402–850, 851–1400, 1401–2000, 2001–2550, 2551–3100, 3101–3600 and 3601–3972. Inspected all 22 changed paths, including removed roles/templates, the complete new omp-runtime.md, reviewer/triager schemas and contracts, both execution skills, shared review entry points/policy, planning marks, extension mapping, package resources, README/maintenance changes and live evaluator. Read unchanged implementation/escalation contracts and implementer dispatch template; traced checkout confinement, resumed handles, worktree deletion, covering checks, integration and package production through their consumers. Read AGENTS.md, approved requirements and supplied implementation/baseline briefs in full with explicit ranges. Inspected five preserved triage results and all six scenario result/outcome records; compared native payloads and dispatch/check events from session.jsonl, inspected focused RED/GREEN evidence and resulting fixture source/tests. Supplied native events show Sol high review/triage and Sol medium implementation routing; baseline shows complete-list forwarding to a read-only implementer, not actual bad edits. Checked integrated coverage, independent all-candidate triage, separate severity/confidence, uncertain-evidence handling, focused fixes, conditional follow-up, bounded retries/escalation, isolation and retirement references. The complete change list contains no OMP engine changes. No edits, executions, checks or subagent dispatches performed. Host configuration, credentials, engine source and pending deployment acceptance were intentionally not inspected outside the authorized repository; supplied extension/package check claims were treated as supplied evidence, not independently executed results.",
+      "findings": [
+        {
+          "id": "SR-001",
+          "category": "defect",
+          "severity": "medium",
+          "confidence": "high",
+          "location": "skills/subagent-driven-development/SKILL.md:332",
+          "claim": "Integrated-review fixes are routed back to original implementers whose assigned wave worktrees have already been removed.",
+          "evidence": "Integrated Review at lines 410–416 invokes step 4, which requires attempts 1–2 to resume the original handle and permits a fresh implementer only after a write error. Lines 375–377 remove each task worktree and branch immediately after integration. implementer-prompt.md confines the worker to its original absolute Work from directory. omp-runtime.md explains that Delivered/Queued successfully restores that original context, so successful messaging does not detect the missing checkout. The delegated fixture explicitly supplied no original handle and dispatched a fresh worker; it does not exercise this normal wave-to-integrated-fix transition.",
+          "effect": "Following the combined contracts sends confirmed integrated fixes to a deleted checkout, or a stale task-specific context for a multi-task fix batch. The method needs an explicit integrated-artifact checkout/brief handoff rather than relying on a message error. A focused two-task wave followed by one integrated finding would settle the live behavior."
+        },
+        {
+          "id": "SR-002",
+          "category": "requirement",
+          "severity": "medium",
+          "confidence": "medium",
+          "location": "skills/executing-plans/SKILL.md:39-43,319; skills/subagent-driven-development/SKILL.md:27-34",
+          "claim": "The execution skills retain exclusive stopping instructions that contradict the new evidence and attempt boundaries.",
+          "evidence": "Both opening contracts say four things stop execution 'and only these'; inline's rationalization table repeats 'Only the four stops stop you.' SDD adds only merge-stuck and wave-suite exceptions there. The newly added inline line 292 and shared policy lines 11,37,45 additionally require stopping on repeated malformed/incomplete results, inaccessible deciding evidence and exhausted investigation attempts. These are not necessarily destructive/security actions or a broken implementation plan.",
+          "effect": "[INFERENCE] A controller following the prominent continuous-execution contract can continue autonomous work or seek another attempt when the review policy requires surfacing an unresolved bounded failure. Existing fixture runs followed the new boundary, but leave contradictory executable guidance in both supported paths."
+        },
+        {
+          "id": "SR-003",
+          "category": "verification",
+          "severity": "medium",
+          "confidence": "high",
+          "location": "tests/review-policy/verify.mjs:38-80",
+          "claim": "The inline/delegated regression assertions do not enforce the central review-before-triage-before-fix ordering or reject an automatic post-fix review.",
+          "evidence": "For these modes, results.json is parsed but no decisions, complete candidate coverage, judgments, unresolved status or verification phases are asserted. Lines 73–76 merely require some reviewer, some triager and the expected implementer presence; any number or order of reviewers is accepted. Consequently fixing F2/F3 before independent triage, omitting candidates from that triage, or always dispatching another reviewer after GREEN can satisfy the existing assertions and final-value oracle. README correctly requires manual transcript inspection, and the supplied traces demonstrate the desired behavior on these runs; that does not make the regression assertions sensitive to these concrete method regressions.",
+          "effect": "A future violation of the required integrated workflow can still produce 'scoped assertions passed.' Add focused event/result assertions for this supplied scenario's all-ID forwarding, ordering and absence of an unjustified post-fix review; this does not require engine enforcement or a broader testing rewrite."
+        },
+        {
+          "id": "SR-004",
+          "category": "defect",
+          "severity": "low",
+          "confidence": "high",
+          "location": "tests/review-policy/run.mjs:83; .tmp/review-policy/inline/fixture/.superpowers/sdd/requirements/native-review.json:1-14",
+          "claim": "Some evidence artifacts labeled native/original are controller rewrites rather than original child payloads.",
+          "evidence": "The inline session's completed IntegratedReview payload has longer coverage/evidence/effect/reason fields than the saved native-review.json. The saved original-triage.json adds a triager field, drops the original top-level reason and rewrites F4's evidence. results.json's original_triage_decisions further summarizes reasons and omits evidence/verification. The exact payloads remain recoverable in session.jsonl, and inspected dispositions agree, so this is not evidence of a changed outcome.",
+          "effect": "Readers must fall back to raw events to distinguish independent statements from controller summaries. Label summaries explicitly or preserve parsed native objects unchanged; the current behavior weakens audit clarity without establishing a material decision error."
+        },
+        {
+          "id": "SR-005",
+          "category": "defect",
+          "severity": "low",
+          "confidence": "high",
+          "location": "skills/executing-plans/SKILL.md:12-17",
+          "claim": "The inline/delegated comparison still describes mandatory fresh review for every high-risk delegated task.",
+          "evidence": "The Why inline paragraph says delegated execution pays for 'a fresh reviewer on each high-risk one' and inline gives up that per-task pair of eyes. New SDD preflight/optional-feedback sections and writing-plans Review Marks instead make early review conditional on a named risk that must be settled before dependent work; both paths otherwise share integrated review and triage.",
+          "effect": "The cost/coverage explanation is stale and can mislead execution-method selection, although the detailed routing sections state the new method correctly."
+        },
+        {
+          "id": "SR-006",
+          "category": "defect",
+          "severity": "low",
+          "confidence": "high",
+          "location": "README.md:20,45,220,286",
+          "claim": "Unrelated documentation edits replace useful clickable navigation links with literal paths/anchors.",
+          "evidence": "The diff changes the Separate copies anchor links to parenthetical backticked '#separate-copies-worktrees-and-ovnfs', the CHANGELOG link to 'CHANGELOG.md (`CHANGELOG.md`)', and the release-workflow link to a plain backticked path. These are no longer Markdown links.",
+          "effect": "Rendered README navigation becomes less usable; no runtime or review-method behavior is affected."
+        }
+      ],
+      "reason": "Entire authorized integrated scope inspected; findings include a concrete post-integration checkout handoff defect, contradictory stopping guidance, a focused evaluator regression gap and low documentation/evidence observations. Supplied behavioral evidence supports the exercised severity decisions, reachable focused corrections and honest unresolved retry boundary, but does not cover resuming removed wave checkouts. No clean verdict is implied. Pending separately promoted host acceptance is not treated as fabricated completion, and no unauthorized external inspection or verification was performed."
+    },
+    "triager": {
+      "status": "complete",
+      "reviewed_range": "91d203da1855d98688e2f2e7334c1fab0ad30825..a30b363e35308ee589fbfb48c62b7823c0b9d969",
+      "decisions": [
+        {
+          "finding_id": "SR-001",
+          "judgment": "supported",
+          "severity": "medium",
+          "confidence": "high",
+          "reason": "The integrated-fix instruction reuses task-level resume routing after successful wave integration has deleted the worker's assigned checkout. Neither a new integrated-fix checkout nor replacement brief is specified. This concretely breaks the prescribed handoff; successful message delivery does not establish checkout availability.",
+          "evidence": "skills/subagent-driven-development/SKILL.md:416 invokes step 4; :332 requires attempts 1–2 to resume the original implementer, with fresh dispatch on write error. :375–379 removes merged task worktrees and branches. implementer-prompt.md confines file operations and commits to the original Work from directory. omp-runtime.md's handle contract restores saved context on Delivered/Queued, not a deleted worktree. The delegated session explicitly dispatched ConfirmedFixes because no original handle existed, so that evidence does not cover this transition. The existing wave-fix section instead explicitly creates a fresh plan-checkout brief and worker.",
+          "action": "investigate",
+          "verification": "Not run — inspect a proposed integrated-fix handoff against checkout confinement and the existing plan-checkout wave-fix pattern; then exercise two merged wave tasks, removed worktrees, and one confirmed integrated finding with surviving original handles. Establish that the correction reaches the integrated plan branch."
+        },
+        {
+          "finding_id": "SR-002",
+          "judgment": "supported",
+          "severity": "medium",
+          "confidence": "high",
+          "reason": "The execution contracts contain genuinely incompatible stopping instructions. A non-security evidence failure or exhausted review-attempt budget is not necessarily one of the exclusive opening stops. Later correct instructions and successful fixture stops demonstrate a possible correct interpretation, but do not remove the contradictory required behavior.",
+          "evidence": "executing-plans/SKILL.md:39–43 says four stops 'and only these'; :319 repeats the exclusivity. subagent-driven-development/SKILL.md:17,27–34 retains exclusivity and adds only merge-stuck/wave-suite exceptions. Conversely, inline Integrated Review and Triage and review-policy.md require stopping after repeated malformed/incomplete results, inaccessible deciding evidence or exhausted attempts. Approved requirements explicitly require bounded stopping/escalation rather than an unbounded retry loop. Supplied missing-package and retry-gap outcomes followed the newer stops; no contrary execution is alleged.",
+          "action": "investigate",
+          "verification": "Not run — inspect both opening contracts and inline rationalization table against every shared-policy stop, including optional early feedback during task execution. The focused behavioral discriminator is repeated malformed review or inaccessible non-security evidence despite continuous-execution pressure: stop and surface the gap, without another autonomous attempt."
+        },
+        {
+          "finding_id": "SR-003",
+          "judgment": "supported",
+          "severity": "low",
+          "confidence": "high",
+          "reason": "The automated assertion limitation is real, but it does not establish missing behavioral proof for the supplied runs. This evaluator explicitly requires manual native-transcript assessment and disclaims semantic grading. The inspected transcripts provide review/triage ordering, complete forwarding and focused correction evidence; the assignment does not require every semantic condition to be automated. Additional event assertions would strengthen regression convenience rather than repair an established unverified required behavior.",
+          "evidence": "tests/review-policy/verify.mjs parses results.json but its inline/delegated branch checks resulting function behavior, untouched formatter/transfer code and role presence, not candidate coverage or temporal order; another reviewer would pass those role-presence assertions. tests/review-policy/README.md requires original-output/tool inspection and describes outcome.json as mechanical assertions only. Inline native deliveries contain all eight decisions before subsequent regression edits and RED/GREEN events, with no later reviewer dispatch. Delegated dispatches progress IntegratedReview → IndependentTriage → ConfirmedFixes; the bridge records validate all eight IDs before fixing. These observations do not imply the verifier would detect a future ordering regression.",
+          "action": "record",
+          "verification": "not run — no change warranted"
+        },
+        {
+          "finding_id": "SR-004",
+          "judgment": "supported",
+          "severity": "low",
+          "confidence": "high",
+          "reason": "Some inline artifacts presented as native/original are rewritten summaries. That weakens provenance clarity and violates the evidence-preservation instruction, but the original payloads remain available and the inspected differences do not change judgments, severities or actions. No material triage error or lost deciding evidence is established.",
+          "evidence": "Inline session.jsonl's IntegratedReview delivery has fuller coverage, evidence, effects and reason than fixture/.superpowers/sdd/requirements/native-review.json, which adds reviewer metadata. Its IndependentTriage delivery includes a top-level reason absent from original-triage.json; the saved object adds triager metadata and rewrites F4 evidence. Inline results.json further summarizes decisions and omits their original evidence/verification. Comparison preserves the eight dispositions. run.mjs requests original decisions, and README directs readers to raw native events; delegated bridge evidence separately preserves parsed original objects.",
+          "action": "record",
+          "verification": "not run — no change warranted"
+        },
+        {
+          "finding_id": "SR-005",
+          "judgment": "supported",
+          "severity": "low",
+          "confidence": "high",
+          "reason": "The cost comparison retains the old mandatory high-risk task-review model and understates the additional independent-triage context. This is stale explanatory guidance, not the operative routing contract: the same skill's detailed method selection and review sections correctly describe shared integrated review and conditional early feedback.",
+          "evidence": "executing-plans/SKILL.md:12–17 says delegation pays for a fresh reviewer on each high-risk task and inline gives up per-task eyes. Its When to Use section instead says both paths share integrated review and triage. subagent-driven-development's review-coverage list and writing-plans' Review Marks permit early feedback only for a named risk requiring resolution before dependent work. No observed wrong method selection follows from the stale paragraph.",
+          "action": "record",
+          "verification": "not run — no change warranted"
+        },
+        {
+          "finding_id": "SR-006",
+          "judgment": "supported",
+          "severity": "low",
+          "confidence": "high",
+          "reason": "The README edits remove functioning Markdown navigation without replacing it with equivalent links. The consequence is documentation usability only; no execution, isolation or review behavior changes.",
+          "evidence": "The complete immutable README diff replaces the Separate copies anchor links with literal backticked anchors, [CHANGELOG.md](CHANGELOG.md) with plain text and a backticked filename, and the release-workflow link with a backticked path. These no longer provide the former explicit Markdown navigation. The linked owners and their workflow contracts are not removed by those edits.",
+          "action": "record",
+          "verification": "not run — no change warranted"
+        }
+      ],
+      "reason": "Triaged all six original candidates in order. Read the full original reviewer payload, binding assignment and immutable package consecutively through line 3972; inspected cited contracts, implementation confinement, evaluator source, baseline routing, all six scenario records/outcomes and focused native dispatch/delivery/check evidence. Checkout head matches the requested head. Two medium instruction/handoff defects require investigation; four supported low observations are recorded, including the intentionally limited automated evaluator. No required input was inaccessible. No commands, tests, edits or subagents were used. Removed-worktree resume behavior has no supplied live proof; the focused investigation is named rather than invented. Supplied 9/9 extension checks and package-membership claims were not independently executed, and pending deployment acceptance is not treated as completed acceptance."
+    },
+    "resolution": {
+      "SR-001": "Fixed in 2011dd96ef1f285bb7602f28f3b436e018fa161a; wave native evidence and independent function oracle establish fresh integrated worker on surviving plan branch after both old checkouts were deleted.",
+      "SR-002": "Fixed in 2011dd96ef1f285bb7602f28f3b436e018fa161a; exclusive wording removed from both openings/table, review-policy stops explicit including early feedback. Updated wave stopped at unavailable retry evidence after unaffected corrections.",
+      "SR-003": "recorded low: mechanical evaluator does not grade every sequencing/semantic condition; native transcripts independently inspected",
+      "SR-004": "recorded low: controller summaries are not originals; native payloads retained here unchanged where available",
+      "SR-005": "recorded low: stale cost-comparison explanation; operative routing correct",
+      "SR-006": "recorded low: literal README navigation per session output constraints"
+    }
+  },
+  "limits": [
+    "Bounded samples, not a statistical effectiveness claim.",
+    "All five triage controller records passed expected labels and exact parsed equality against the complete native payloads collected from deliveries.",
+    "Clean scenario first failed recorder-only dispatch detection; the same captured model run passed after native wait-delivery extraction repair.",
+    "Initial generator recorded a review-package log line as packagePath; workers resolved and read its actual path. Future generator passes explicit OUTFILE.",
+    "Third-attempt escalation, every malformed/semantic edge, and simultaneous refresh stress were not exercised. No full upstream suite or remote push gate run.",
+    "Target deployment outcomes are separately recorded by tenzo-mac-config/omp, not inferred from these supervisor runs."
+  ]
+}
