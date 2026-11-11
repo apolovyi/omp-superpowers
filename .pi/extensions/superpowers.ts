@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -7,11 +7,21 @@ const EXTREMELY_IMPORTANT_MARKER = "<EXTREMELY_IMPORTANT>";
 const BOOTSTRAP_MARKER = "superpowers:using-superpowers bootstrap for pi";
 
 const extensionDir = dirname(fileURLToPath(import.meta.url));
-const packageRoot = resolve(extensionDir, "../..");
+const packageRoot = findPackageRoot(extensionDir);
 const skillsDir = resolve(packageRoot, "skills");
 const bootstrapSkillPath = resolve(skillsDir, "using-superpowers", "SKILL.md");
 
 let cachedBootstrap: string | null | undefined;
+
+function findPackageRoot(startPath: string): string {
+	let candidate = startPath;
+	while (!existsSync(resolve(candidate, "package.json"))) {
+		const parent = dirname(candidate);
+		if (parent === candidate) throw new Error("Superpowers package root not found");
+		candidate = parent;
+	}
+	return candidate;
+}
 
 export default function superpowersPiExtension(pi: ExtensionAPI) {
 	let injectBootstrap = true;
@@ -94,7 +104,7 @@ omp ships a built-in subagent tool: \`task\`. Use it for all Superpowers subagen
 
 To resume an idle subagent with new input, message it with \`write agent://<id>\`, using the id its result reports. A result longer than 5,000 characters arrives as a preview; read the rest at \`agent://<id>\`.
 
-The \`task\` tool has NO \`model:\` field — a template's \`model:\` line is inert; the agent TYPE carries the model, thinking level, and tools. For subagent-driven-development use this plugin's own agents: \`sdd-implementer\` (implementation, fix rounds 1-2), \`sdd-escalation-implementer\` (fix round 3, and tasks ruled to need the strongest tier), \`sdd-reviewer\` (task review), \`sdd-rereviewer\` (scoped re-review), \`sdd-final-reviewer\` (whole-branch review). Each agent file sets a default model and thinking level; a host re-points any seat with \`task.agentModelOverrides\`. Never use the bundled \`task\` agent for an SDD seat: it lacks the seat's tools, output contract and no-subagent rule.
+The \`task\` tool has NO \`model:\` field — a template's \`model:\` line is inert; the agent TYPE carries the model, thinking level, and tools. For inline and delegated execution use this plugin's own capabilities: \`sdd-implementer\` (implementation and fixes), \`sdd-escalation-implementer\` (stuck implementation or third fix attempt), \`sdd-reviewer\` (integrated review or justified scoped inspection), and \`sdd-triager\` (independent candidate triage). Read \`skill://requesting-code-review/review-policy.md\`: review the integrated change, then send ALL candidates to a fresh triager; unsupported → dismiss, low → record without automatic edits, medium/high → investigate and fix confirmed problems with focused verification. A complete clean review needs no empty triager call. Follow-up review is conditional on a named unresolved risk, not a mandatory round; missing evidence or malformed results never means clean. Each agent file sets a default model and thinking level; a host re-points any seat with \`task.agentModelOverrides\`. Never use the bundled \`task\` agent for an SDD seat: it lacks the seat's tools, output contract and no-subagent rule.
 
 omp ships a built-in task-list tool: \`todo\` (\`init\`, \`start\`, \`done\`, \`rm\`, \`drop\`, \`block\`, \`unblock\`, \`append\`, \`view\`). Use it for all task tracking. Do not track work in plan files or a repo-local \`TODO.md\`. Treat older \`TodoWrite\` references as the \`todo\` tool.
 

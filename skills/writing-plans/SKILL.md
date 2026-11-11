@@ -7,7 +7,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 ## Overview
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those decisions in bite-sized tasks, with DRY, YAGNI, TDD and frequent commits.
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
@@ -18,7 +18,7 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 ## Scope Check
 
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans, one per subsystem. Each plan should produce working, testable software on its own.
 
 ## File Structure
 
@@ -46,13 +46,11 @@ one task.
 
 ## Review Marks
 
-Every task is reviewed in the whole-branch review at the end of the plan.
-A task also gets its own fresh reviewer when a shipped mistake there is
-costly or hard to see in a whole-branch diff: security or authentication,
-concurrency, a data migration or persisted format, money, a destructive
-operation. Mark such a task under its heading, naming the class:
+Every task is covered by integrated review and independent candidate triage under `requesting-code-review/review-policy.md`, whichever execution method is chosen. Mark security/authentication, concurrency, migration/persisted-format, financial and destructive risks so the reviewer inspects them deliberately:
 
-`**Review:** per-task — concurrency`
+`**Review focus:** concurrency`
+
+A mark is risk focus, not a mandatory extra review stage. Early feedback is justified only when a named risk must be settled before dependent work. Older `**Review:** per-task` marks are interpreted as the same risk focus.
 
 Leave every other task unmarked.
 
@@ -110,7 +108,7 @@ owns the code, in that task's own step style.]
 ````markdown
 ### Task N: [Component Name]
 
-**Review:** per-task — [class; this line only on a task Review Marks covers]
+**Review focus:** [class; this line only on a task Review Marks covers]
 
 **Files:**
 - Create: `exact/path/to/file.py`
@@ -180,7 +178,7 @@ opposite failure, and the self-review catches both.
 
 ## Self-Review
 
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
+After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself, not a subagent dispatch.
 
 **1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
 
@@ -192,22 +190,19 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
-**6. Review marks:** Every task touching security, authentication, concurrency, a data migration or persisted format, money, or a destructive operation carries a `**Review:** per-task` mark; no other task does.
+**6. Review marks:** Every task touching security, authentication, concurrency, a data migration or persisted format, money, or a destructive operation names its `**Review focus:**` class. Marks guide inspection, not a fixed sequence of review stages.
 
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+If you find issues, fix them inline. No need to re-review, just fix and move on. If you find a spec requirement with no task, add the task.
 
 ## Execution Handoff
 
 After saving and self-reviewing the plan, choose the execution method
 yourself, unless your human partner already named one:
 
-- **Subagent-driven** (superpowers:subagent-driven-development) - A fresh subagent implements each task, independent tasks run in parallel in their own worktrees, the tasks marked `**Review:** per-task` get a fresh reviewer each, and one whole-branch review at the end covers every task. Fastest for several tasks whose interfaces the plan settles; costs a fresh context per task.
-- **Native** (superpowers:executing-plans) - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest, and fastest for a few small tasks; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
+- **Subagent-driven** (superpowers:subagent-driven-development) - A fresh subagent implements each task; independent tasks run in parallel worktrees. Useful when settled interfaces permit parallel work or fresh implementation contexts help.
+- **Native** (superpowers:executing-plans) - The current session implements each task. Useful for a few closely related tasks without dispatch overhead.
 
-A plan with any `**Review:** per-task` mark runs Subagent-driven unless your
-human partner says otherwise: Native has no task reviews. If you still
-choose Native, name the marked tasks in the approval and say they get no
-review before the final one.
+Both methods review the entire integrated change, independently triage every candidate, investigate medium/high and fix confirmed problems with focused verification. Risk marks do not force an execution method or extra review rounds; the shared review policy bounds conditional follow-up.
 
 Then ask for ONE approval that covers everything they have not approved
 yet: the design document when this plan came straight from brainstorming,
