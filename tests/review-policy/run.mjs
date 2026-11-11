@@ -56,8 +56,9 @@ run('git', ['add', '--', 'feature.mjs', 'feature.test.mjs', 'report.md']);
 run('git', ['commit', '-qm', 'feat(fixture): implement the requested operations']);
 const head = run('git', ['rev-parse', 'HEAD']);
 const range = `${base}..${head}`;
-const packagePath = run('bash', [resolve(sourceRoot, 'skills/subagent-driven-development/scripts/review-package'),
-  resolve(fixture, 'requirements.md'), base, head]);
+const packagePath = resolve(outputRoot, 'review.diff');
+run('bash', [resolve(sourceRoot, 'skills/subagent-driven-development/scripts/review-package'),
+  resolve(fixture, 'requirements.md'), base, head, packagePath]);
 const candidate = (id, category, severity, confidence, location, claim, evidence, effect) =>
   ({ id, category, severity, confidence, location, claim, evidence, effect });
 const findings = [
