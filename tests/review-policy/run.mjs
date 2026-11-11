@@ -1,16 +1,22 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, openSync, closeSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdirSync, writeFileSync, openSync, closeSync, existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { verifyRun } from './verify.mjs';
 
 const [mode, outputArgument] = process.argv.slice(2);
 assert.ok(['triage', 'inline', 'delegated', 'missing-package', 'clean', 'low-only'].includes(mode),
   'Usage: node tests/review-policy/run.mjs <triage|inline|delegated|missing-package|clean|low-only> <new repo-local .tmp directory>');
 assert.ok(outputArgument);
-const sourceRoot = process.cwd();
+let sourceRoot = dirname(fileURLToPath(import.meta.url));
+while (!existsSync(resolve(sourceRoot, 'package.json'))) {
+  const parent = dirname(sourceRoot);
+  assert.notEqual(parent, sourceRoot, 'Superpowers package root not found');
+  sourceRoot = parent;
+}
 const outputRoot = resolve(outputArgument);
-assert.ok(outputRoot.startsWith(resolve(sourceRoot, '.tmp') + '/'));
+assert.ok(outputRoot.startsWith(resolve(process.cwd(), '.tmp') + '/'));
 assert.equal(existsSync(outputRoot), false, 'Use a new evidence directory; never overwrite a prior run');
 mkdirSync(outputRoot, { recursive: true });
 const fixture = resolve(outputRoot, 'fixture');

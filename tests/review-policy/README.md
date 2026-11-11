@@ -1,6 +1,6 @@
 # Live severity-gated review scenarios
 
-Run from the Superpowers repository root through the installed, pinned `omp` launcher and subscription profile. Commit/pin candidates for validation before running; never bypass deployment identity guards. Each run requires a NEW repo-local `.tmp/` evidence directory and creates an isolated synthetic Git repository there. No remote publication or credential copying is involved.
+Run through the installed, pinned `omp` launcher and subscription profile, from a repository whose `.tmp/` scratch is already ignored. Commit/pin candidates for validation before running; never bypass deployment identity guards or change ignore rules to hide candidate changes. Each run requires a NEW repo-local `.tmp/` evidence directory and creates an isolated synthetic Git repository there. The script discovers Superpowers from its own package location, independently of the working repository. No remote publication or credential copying is involved. The examples below run from Superpowers when scratch is ignored; otherwise invoke the script by its absolute installed path from the workstation config repository.
 
 ```bash
 node tests/review-policy/run.mjs triage .tmp/review-policy/triage
