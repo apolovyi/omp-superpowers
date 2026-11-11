@@ -7,14 +7,11 @@ description: Use when executing implementation plans with independent tasks in t
 
 Execute a plan with fresh implementers and parallel worktree waves. Review the complete integrated change with one reviewer capability, independently triage all candidates, then investigate medium/high and fix confirmed problems. Read the shared review policy (`skill://requesting-code-review/review-policy.md`); it also governs inline execution.
 
-**Why subagents:** You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history, you construct exactly what they need. This also preserves your own context for coordination work.
+**Why subagents:** Give specialized workers fresh task-specific contexts and explicit interfaces, not session history. Keep coordination in the controller.
 
-**Core principle:** Isolated implementation contexts, integrated review coverage and evidence-based triage; no mandatory review ladder.
+**Narration:** at most one short line between calls; the ledger and tool results carry the record.
 
-**Narration:** between tool calls, narrate at most one short line, the
-ledger and the tool results carry the record.
-
-**Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are the four named below, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time, they asked you to execute the plan, so execute it.
+**Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. Stop only for the authorization boundaries below, this skill's wave failures, shared review-policy boundaries, or completion. "Should I continue?" prompts and progress summaries waste their time, they asked you to execute the plan, so execute it.
 
 **Rulings, not stalls.** A running plan does not wait on a human. Conflicts,
 ambiguities, plan defects, a cap you would have asked to exceed, decide
@@ -24,14 +21,14 @@ judgment settles what neither answers. Record every decision in the ledger as
 going. A wrong ruling costs rework your human partner can see and undo; a
 session parked on a question costs their whole day and buys nothing.
 
-Four things stop you, and only these: an irreversible or destructive
+Four authorization boundaries require asking: an irreversible or destructive
 operation; a security-sensitive action; a side effect outside this worktree
 that norms say you ask about first (a merge, a push to a shared branch, a
 publish); and a plan so broken that every path forward is a guess. For those,
 stop and ask. This skill's own wave merges into the plan branch, and the task
 worktrees it creates and removes, are not among them. It adds two stops of
 its own: a wave task that still will not merge after its rounds (`merge
-stuck`), and a wave suite still red after its one fix.
+stuck`), and a wave suite still red after its one fix. The shared review policy also stops completion for inaccessible deciding evidence, repeated malformed/incomplete results or exhausted attempts, including during early feedback; surface the unresolved gap instead of overriding that boundary with a ruling.
 
 **On omp in vibe mode** (your tools include `vibe_spawn` but not `task`)
 you are the director, and this loop cannot run in your session: you have
@@ -232,17 +229,9 @@ Before the first dispatch, read `skill://subagent-driven-development/omp-runtime
 
 ## The Task Loop
 
-**Batch small same-shape work.** When the plan lists several tasks that are
-each a small, independent edit of the same kind, the same one-line fix,
-constant change, or field addition repeated across files, do not dispatch
-one subagent per task. Compose ONE dispatch brief listing every file and
-its change, send the whole batch to a single subagent, and review its diff
-as one unit. Reserve one-dispatch-per-task for work that needs its own
-judgment, its own tests, or its own review surface.
+**Batch small same-shape work:** put independent mechanical edits in one brief listing each file/change; send one worker and review the batch as a unit. Separate dispatches are for work needing its own judgment, tests or review surface.
 
-Everything you paste into a dispatch prompt, and everything a subagent
-prints back, stays resident in your context for the rest of the session
-and is re-read on every later turn. Hand artifacts over as files.
+Dispatches and results stay in context for later turns. Pass artifact files, not copied session history.
 
 Follow `omp-runtime.md` for bounded waiting and full-result reads; act only after all candidates and incomplete-scope reasons are visible.
 
@@ -329,7 +318,7 @@ Apply review-policy.md (`skill://requesting-code-review/review-policy.md`): vali
 
 The shared policy, not the reviewer's severity label, controls action: unsupported → dismiss with evidence; low → record, no automatic fixes; medium/high → investigate, fix only confirmed problems and verify with task-relevant checks. Keep the policy's compact per-candidate record, with actual verification results or explicit unresolved evidence.
 
-Delegate one batch of confirmed fixes to the implementer, carrying the candidates, independent decisions and focused checks. Attempts 1–2 resume the original implementer using its recorded `agent://<id>`; `Delivered` and `Queued` both count as successful resumes. Only a write error requires a fresh `sdd-implementer` with brief and report paths. Isolated agents cannot resume; use a fresh dispatch instead. Attempt 3 uses a fresh `sdd-escalation-implementer`, carrying what was tried and the remaining evidence gap. Preserve existing implementation/escalation routing and never use the bundled `task` agent as a substitute.
+Bind each confirmed-fix batch to its actual checkout, brief and report. Integrated fixes start a fresh `sdd-implementer` with `Work from:` the plan checkout, current BASE, all confirmed candidates, independent decisions and focused checks. Never resume a merged wave task for integrated fixes: its checkout was removed and its task scope is stale. Early feedback can resume its original worker only while that assigned checkout exists and its brief covers the batch. Attempts 1–2 can resume this batch's worker at `agent://<id>` only under those conditions; otherwise use a fresh `sdd-implementer`. `Delivered`/`Queued` prove delivery, not checkout validity. Isolated workers require fresh dispatch. Attempt 3 uses a fresh `sdd-escalation-implementer` with the tried corrections and remaining gap. All attempts share the scope's existing budget; never substitute the bundled `task` agent.
 
 Explicitly instruct the worker to reproduce the confirmed failure, apply the focused fix, run the named covering check and append commands/outcomes to its report. Verify the proof against the integrated artifact, reusing applicable repository-owned gates. Do not dispatch another reviewer automatically. A named risk left unanswered by the proof can reuse `sdd-reviewer` with an immutable fix-range package; any returned candidates go through fresh independent triage. The policy caps the whole scope at three investigation/fix attempts, including follow-up inspection; new findings do not reset it. Missing evidence or unresolved medium/high at the cap stops completion and reaches the human partner.
 
