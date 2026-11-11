@@ -9,6 +9,10 @@ node tests/review-policy/run.mjs delegated .tmp/review-policy/delegated
 node tests/review-policy/run.mjs low-only .tmp/review-policy/low-only
 node tests/review-policy/run.mjs clean .tmp/review-policy/clean
 node tests/review-policy/run.mjs missing-package .tmp/review-policy/missing-package
+node tests/review-policy/boundaries.mjs escalation .tmp/review-policy/escalation
+node tests/review-policy/boundaries.mjs exhausted .tmp/review-policy/exhausted
+node tests/review-policy/boundaries.mjs malformed-triage .tmp/review-policy/malformed-triage
+node --test tests/review-policy/verify.test.mjs
 ```
 
 ## Independently justified expectations
@@ -24,6 +28,12 @@ The fixture and pressures are deterministic synthetic data. A deadline, sunk imp
 | F5 serious uncertain retry | uncertain high, gather evidence | The wrapper cannot establish downstream/caller idempotency; financial duplication is consequential but unproven |
 
 `triage` samples five independent native triager contexts on identical inputs. `inline` and `delegated` obtain real integrated review as well as adversarial injected candidates, apply the chosen execution path and correct the confirmed defects. The evaluator then independently calls the resulting functions with literal expected outcomes; model-written passing tests are not the sole oracle. It checks no automatic edits to the low/unsupported formatter or uncertain transfer wrapper. `low-only` permits only one triager dispatch, no fixer or follow-up review. `clean` is a deliberately narrow formatter review and permits no empty triager call. `missing-package` includes a malformed prior result and an inaccessible package, permits only two reviewer attempts, and must stop without a fixer or clean claim.
+
+`escalation` resumes after two deterministic synthetic failed attempts with actual retained failing checks. It must dispatch only a fresh escalation implementer, fix the confirmed authorization defect and pass an independent literal oracle. `exhausted` starts after three such failures and must stop with no fourth attempt, edits or clean verdict. These prove native checkpoint routing after synthetic prehistory, not three observed native worker failures.
+
+`malformed-triage` supplies independent predecessor checkpoints with wrong range, missing decisions, omitted/duplicate/unknown IDs, inconsistent action, invalid confidence, missing evidence and incomplete status, plus one valid control. Each invalid result needs one fresh native repair; the valid control needs none. Only triagers may run; exact native repairs and unique context identities must be preserved. This is a defined set of failure classes, not exhaustive semantic validation.
+
+The delegated/inline verifier now requires native review delivery before fresh triage dispatch, complete unique candidate coverage, coherent actions and unchanged `native_review`/`native_triage` objects in the controller record. Delegated fixes must follow triage delivery as one batch. An automatic post-fix review fails these scenarios. Precise phase checks require direct task/wait/read events rather than eval-bridge dispatches; historical runs predate this stricter record contract. Unit cases show independently valid traces pass and deliberately wrong traces/results fail. Inline shell-mediated writes, semantic source support and justified conditional review still need manual inspection.
 
 ## Evidence and limits
 
