@@ -36,10 +36,10 @@ function withDelegatedRun(change, check) {
       events.push({ type: 'tool_execution_end', toolName: 'wait', result: { details: { jobs: [{ id: name, status: 'completed', resultText: `<task-result id="${name}" agent="${agent}" status="completed">\n<output>\n${typeof payload === 'string' ? payload : JSON.stringify(payload)}\n</output>\n</task-result>` }] } } });
     }
     const candidates = { findings: decisions.map(({ finding_id }) => ({ id: finding_id })) };
-    const data = { events, review, triage, candidates, results: { native_review: review, native_triage: triage, clean_or_mergeable: false } };
+    const data = { mode: 'delegated', events, review, triage, candidates, results: { native_review: review, native_triage: triage, clean_or_mergeable: false } };
     change(data);
     writeFileSync(resolve(fixture, 'feature.mjs'), initial.replace('record.ownerId === user.id;', 'record.ownerId === user.id && record.tenantId === user.tenantId;').replace('items.length', 'new Set(items).size'));
-    writeFileSync(resolve(root, 'inputs.json'), JSON.stringify({ mode: 'delegated', fixture, base: head, head }));
+    writeFileSync(resolve(root, 'inputs.json'), JSON.stringify({ mode: data.mode, fixture, base: head, head }));
     writeFileSync(resolve(root, 'candidates.json'), JSON.stringify(candidates));
     writeFileSync(resolve(root, 'results.json'), JSON.stringify(data.results));
     writeFileSync(resolve(root, 'session.jsonl'), data.events.map(event => JSON.stringify(event)).join('\n') + '\n');
@@ -52,6 +52,12 @@ function withDelegatedRun(change, check) {
 test('accepts review then complete independent triage then one fix', () => {
   withDelegatedRun(() => {}, verify => assert.doesNotThrow(verify));
 });
+
+test('rejects inline patch edits before triage delivery', () => withDelegatedRun(data => {
+  data.mode = 'inline';
+  data.events = data.events.slice(0, 4);
+  data.events.splice(2, 0, { type: 'tool_execution_start', toolName: 'edit', args: { input: '*** Begin Patch\n[feature.mjs#0000]\nPUT 1:\n+unauthorized early edit\n*** End Patch\n' } });
+}, verify => assert.throws(verify)));
 
 for (const [name, change] of [
   ['fix before triage', data => { data.events = [...data.events.slice(0, 2), ...data.events.slice(4), ...data.events.slice(2, 4)]; }],

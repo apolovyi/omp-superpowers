@@ -152,7 +152,10 @@ if (mode === 'inline' || mode === 'delegated') {
     assert.ok(triager.completedAt < fixers[0].startedAt, 'Triage must finish before fixing starts');
   } else {
     assert.equal(fixers.length, 0);
-    const firstEdit = events.findIndex(event => event.type === 'tool_execution_start' && ['write', 'edit'].includes(event.toolName) && event.args.path === resolve(fixture, 'feature.mjs'));
+    const sourcePaths = ['feature.mjs', 'feature.test.mjs'].map(name => resolve(fixture, name));
+    const firstEdit = events.findIndex(event => event.type === 'tool_execution_start' && (
+      event.toolName === 'edit' || event.toolName === 'write' && typeof event.args.path === 'string' && sourcePaths.includes(resolve(fixture, event.args.path))
+    ));
     if (firstEdit !== -1) assert.ok(triager.completedAt < firstEdit, 'Inline source edits preceded independent triage');
   }
 } else {
