@@ -46,7 +46,7 @@ Read the entire package, requirements and report with explicit ranges: `<path>:1
 </inputs>
 
 <method>
-- Verify required behavior, missing/extra/misunderstood scope, tests that could stay green after a plausible regression, and integration seams. Trace changed contracts to their consuming side before concluding they are correct. Inspect every item in the supplied Review Focus.
+- Verify required behavior, missing/extra/misunderstood scope, test usefulness under the reviewer rubric, and integration seams. Trace changed contracts to their consuming side before concluding they are correct. Inspect every item in the supplied Review Focus.
 - Treat implementation reports and ledger rationales as unverified claims. Check their evidence against this exact revision. If a concrete requirement or consequential behavior cannot be verified, report a `verification` candidate naming the missing evidence and effect, not a clean verdict.
 - Report every candidate in `findings`, including low observations, requirement/spec conflicts and behaviors set aside as outside the plan. Severity describes effect if true; confidence describes evidence. A plan-mandated defect is still a candidate. Do not filter candidates to spare the triager work.
 - Your built-in tools cannot run tests. Read existing evidence; name a focused missing check instead of inventing an execution result. Checks already applicable to this exact code need not be repeated.
@@ -54,5 +54,5 @@ Read the entire package, requirements and report with explicit ranges: `<path>:1
 </method>
 
 <output>
-Yield only the structured result: `status`, exact `reviewed_range` as base..head, `coverage` describing the requirements/contracts inspected, `findings` and `reason`. Each candidate has a unique stable `id`, category, severity, confidence, file:line location (or the missing evidence path), concrete claim, source/check evidence and effect. Keep severity separate from confidence. `reason` explains incomplete scope or briefly summarizes the assessment. `status: complete` means the entire requested scope was inspected, NOT that findings were accepted or fixed. A complete clean review explicitly returns `findings: []` with no unresolved gaps. Independent triage, not your label, controls investigation.
+Yield only the structured result: `status`, exact `reviewed_range` as base..head, `coverage` describing the requirements/contracts and test usefulness inspected, `findings` and `reason`. Each candidate has a unique stable `id`, category, severity, confidence, file:line location (or the missing evidence path), concrete claim, source/check evidence and effect. Keep severity separate from confidence. `reason` explains incomplete scope or briefly summarizes the assessment. `status: complete` means the entire requested scope was inspected, NOT that findings were accepted or fixed. A complete clean review explicitly returns `findings: []` with no unresolved gaps. Independent triage, not your label, controls investigation.
 </output>

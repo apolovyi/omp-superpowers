@@ -32,7 +32,7 @@ For each candidate, inspect the cited source and relevant requirement or check. 
 - **unsupported:** the allegation is contradicted by inspected evidence, or has no concrete trigger/mechanism and no identified consequential evidence gap. Dismiss with the evidence/reason; no edits.
 - **uncertain:** a plausible concrete failure or required property cannot yet be decided. Name the missing evidence and the smallest check that can settle it. Missing evidence is not proof of safety or proof of a defect.
 
-Actions: unsupported → dismiss; supported/uncertain low → record briefly, no automatic fix or follow-up review; supported/uncertain medium/high → investigate. The triager recommends actions but never edits code or directs a clean verdict over unresolved evidence.
+Actions: unsupported → dismiss; supported/uncertain low → record briefly, no automatic fix or follow-up review; supported/uncertain medium/high → investigate. The triager recommends actions but never edits code or directs a clean verdict over unresolved evidence. It checks the reported test findings, not the entire test suite again; its judgment does not establish that the reviewer missed no test problems.
 
 Validate both shape and meaning before acting: matching reviewed range; complete scope; every candidate ID exactly once; valid severity/confidence; reasons grounded in evidence; actions consistent with judgments. A schema-valid result can still contradict its evidence. Repair a malformed/incomplete triage once with a fresh triager; a second failure stops completion. The controller owns these checks; OMP's schema validation alone does not enforce them.
 
