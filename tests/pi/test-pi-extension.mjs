@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(__dirname, '../..');
+const repoRoot = process.cwd();
 const packageJsonPath = resolve(repoRoot, 'package.json');
 const extensionPath = resolve(repoRoot, '.pi/extensions/superpowers.ts');
 const piToolsPath = resolve(repoRoot, 'skills/using-superpowers/references/pi-tools.md');
@@ -178,7 +177,9 @@ test('pi tools seat table lists exactly the agents shipped in agents/*.md', asyn
     assert.ok(name, `${file} has a name: frontmatter`);
     names.push(name);
   }
-  assert.equal(names.length, 5);
+  assert.deepEqual(names.sort(), [
+    'sdd-escalation-implementer', 'sdd-implementer', 'sdd-reviewer', 'sdd-triager',
+  ]);
 
   const text = await readFile(piToolsPath, 'utf8');
   const seatNames = text

@@ -5,91 +5,31 @@ description: Use when completing tasks, implementing major features, or before m
 
 # Requesting Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
-
-**Core principle:** Review early, review often.
+Review the integrated change in a fresh context, then independently triage its candidates. Read review-policy.md (`skill://requesting-code-review/review-policy.md`) for the shared evidence, severity, action, decision-record and bounded-follow-up rules. Inline and delegated implementation use the same policy.
 
 ## When to Request Review
 
-**Mandatory:**
-- After each task on subagent-driven development's review list, and once on the whole branch at the end
-- After completing major feature
-- Before merge to main
+- Every completed integrated change needs review before completion/merge, including tasks that received no earlier review.
+- Earlier task review is optional feedback when the plan identifies task risk or a concrete risk justifies it. It never replaces integrated review.
+- Reuse the reviewer after a fix only for a named risk left unanswered by focused verification, not as a mandatory round.
 
-**Optional but valuable:**
-- When stuck (fresh perspective)
-- Before refactoring (baseline check)
-- After fixing complex bug
+## Dispatch and Decide
 
-## How to Request
+1. Record immutable base/head SHAs and the exact checkout. Use the whole change's base, not `HEAD~1` for a multi-commit change.
+2. Generate the existing `subagent-driven-development/scripts/review-package` by its absolute path from the working tree; pass the printed package path, requirements/spec, check evidence, relevant decisions and review focus to a fresh reviewer using code-reviewer.md (`skill://requesting-code-review/code-reviewer.md`).
+3. On OMP dispatch `sdd-reviewer`; the agent type carries its model and structured result contract. Read the full result at `agent://<id>` when previewed. Validate complete scope and range, required fields and evidence, not just schema validity. An incomplete/malformed review gets one repair/retry, then stops completion.
+4. An explicit complete clean review needs no empty triage call. Otherwise send every candidate to a fresh `sdd-triager` with the same source/requirements and complete candidate list. Never filter by the reviewer's severity, or resume the reviewer as triager. Another model family is not required.
+5. Validate one grounded decision per candidate ID. Unsupported → dismiss; low → record with no automatic fix; medium/high → gather evidence, then fix confirmed problems and verify with focused checks. Serious uncertainty calls for evidence, not a lower severity. Follow the policy's attempt cap and surface unresolved medium/high items rather than claiming clean.
+6. Keep the compact per-finding decision record with actual verification outcomes. Report low, dismissed and unresolved outcomes without turning observations into a backlog.
 
-**1. Get git SHAs:**
-```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
-HEAD_SHA=$(git rev-parse HEAD)
-```
-
-**2. Dispatch code reviewer subagent:**
-
-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
-
-**Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
-
-**3. Act on feedback:**
-- Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
-
-## Example
-
-```
-[Just completed Task 2: Add verification function]
-
-You: Let me request code review before proceeding.
-
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
-HEAD_SHA=$(git rev-parse HEAD)
-
-[Dispatch code reviewer subagent]
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/plans/deployment-plan.md
-  BASE_SHA: a7981ec
-  HEAD_SHA: 3df7661
-
-[Subagent returns]:
-  Strengths: Clean architecture, real tests
-  Issues:
-    Important: Missing progress indicators
-    Minor: Magic number (100) for reporting interval
-  Assessment: Ready to proceed
-
-You: [Fix progress indicators]
-[Continue to Task 3]
-```
+When the harness has no subagent capability, use separate review and triage passes, record both as self-review/self-triage, and disclose that independence is unavailable. Never represent an author-only pass as an independent review; human acceptance is needed before merge.
 
 ## Common Rationalizations
 
 | Excuse | Reality |
-|--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
-| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
-
-## Red Flags
-
-**Never:**
-- Skip review because "it's simple"
-- Ignore Critical issues
-- Proceed with unfixed Important issues
-- Argue with valid technical feedback
-
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show code/tests that prove it works
-- Request clarification
-
-See template at: [code-reviewer.md](code-reviewer.md)
+| --- | --- |
+| "The reviewer called it low, so skip it" | Every candidate is independently triaged; severity can be understated. |
+| "It says high, fix it now" | Labels do not establish support. Investigate and confirm before editing. |
+| "It might be serious, but confidence is low" | Consequence and confidence are separate; gather the missing evidence. |
+| "Just one more review round" | Follow-up needs a named unresolved risk and shares the policy's attempt budget. |
+| "Schema valid means clean" | Scope, ID coverage, evidence and action consistency still need checking. |
