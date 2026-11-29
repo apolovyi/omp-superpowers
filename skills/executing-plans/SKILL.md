@@ -59,6 +59,10 @@ again. Take its questions to your human partner and `vibe_send` the
 answers. The worktree and budget limits are in "Vibe mode" in
 `skill://using-superpowers/references/pi-tools.md`.
 
+## Workflow-selected implementation
+
+A coordinator may explicitly delegate implementation of an agreed ticket with a reviewed design revision, comparative decision, source base and isolated candidate checkout. This is a separate entry, not a claim of human plan approval. Confirm the decision selects that exact revision and the checkout starts at the supplied base. If either differs, stop. Derive the task plan from that design in the candidate's local ledger; use the supplied isolated checkout rather than requesting another worktree. Execute with the same TDD, integrated review and triage below. If the selected design cannot satisfy the ticket, return the contradiction to the coordinator instead of changing the agreed behavior. Return the exact reviewed base/head, test evidence and unresolved findings. Publication, independent CI, merge and deployment remain outside this assignment.
+
 ## When to Use
 
 - You have a plan from superpowers:writing-plans and your human partner
