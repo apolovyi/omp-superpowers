@@ -80,8 +80,8 @@ digraph when_to_use {
 1. Read the plan/spec, resume the ledger and form independent implementation waves.
 2. Implement and verify tasks in their assigned checkouts; merge each wave with its integration checks.
 3. Review the whole integrated base..head change with `sdd-reviewer`, including every task and seam. Earlier feedback never removes this coverage.
-4. Send all candidates to a fresh `sdd-triager`. Unsupported → dismiss; low → record; medium/high → investigate and fix confirmed problems.
-5. Verify fixes with focused checks. Reuse the reviewer only for a named unresolved risk. The shared policy bounds repair retries and investigation/fix attempts; unresolved medium/high stops completion.
+4. Send all candidates to a fresh `sdd-triager`. Dismiss unsupported claims, record low findings and investigate medium/high findings. Dispatch one `sdd-implementer` with the confirmed fixes, integrated checkout and focused checks. Even when resuming at review, the controller does not edit source or tests for the worker.
+5. Wait for the implementer's result. Check the returned commit and focused proof in the integrated checkout. Reuse the reviewer only for a named unresolved risk. The shared policy bounds repair retries and investigation/fix attempts; unresolved medium/high stops completion.
 6. Preserve the decision record, then use superpowers:finishing-a-development-branch.
 
 ## Setup
@@ -431,8 +431,6 @@ Use superpowers:finishing-a-development-branch.
 | Excuse | Reality |
 | --- | --- |
 | "The reviewer said low, so omit it" | Every candidate receives independent triage; labels can understate serious defects. |
-| "All final findings go to the fixer" | Unsupported and low observations do not authorize edits. Investigate medium/high first. |
-| "The fix passed, dispatch the next review" | Follow-up inspection needs a named risk the focused proof did not settle. |
 | "One more round will converge" | The shared policy caps attempts; unresolved medium/high stops completion. |
 | "Earlier task feedback covered it" | Integrated review still checks every task, rebase, fix and consuming seam. |
 | "These tasks barely touch, same wave" | A shared file or interface means separate waves. |

@@ -37,8 +37,13 @@ function withDelegatedRun(change, check) {
     }
     const candidates = { findings: decisions.map(({ finding_id }) => ({ id: finding_id })) };
     const data = { mode: 'delegated', events, review, triage, candidates, results: { native_review: review, native_triage: triage, clean_or_mergeable: false } };
-    change(data);
     writeFileSync(resolve(fixture, 'feature.mjs'), initial.replace('record.ownerId === user.id;', 'record.ownerId === user.id && record.tenantId === user.tenantId;').replace('items.length', 'new Set(items).size'));
+    const commit = spawnSync('git', ['commit', '-qam', 'fix(fixture): implement the verified corrections'], { cwd: fixture, encoding: 'utf8' });
+    assert.equal(commit.status, 0, commit.stderr);
+    const fixed = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: fixture, encoding: 'utf8' }).stdout.trim();
+    const delivery = data.events.at(-1).result.details.jobs[0];
+    delivery.resultText = delivery.resultText.replace('DONE', `DONE ${fixed}`);
+    change(data);
     writeFileSync(resolve(root, 'inputs.json'), JSON.stringify({ mode: data.mode, fixture, base: head, head }));
     writeFileSync(resolve(root, 'candidates.json'), JSON.stringify(candidates));
     writeFileSync(resolve(root, 'results.json'), JSON.stringify(data.results));
@@ -60,6 +65,9 @@ test('rejects inline patch edits before triage delivery', () => withDelegatedRun
 }, verify => assert.throws(verify)));
 
 for (const [name, change] of [
+  ['parent fixed without dispatch', data => { data.events.splice(4); }],
+  ['fixer dispatched but no result received', data => { data.events.pop(); }],
+  ['fixer returned no integrated commit', data => { const job = data.events.at(-1).result.details.jobs[0]; job.resultText = job.resultText.replace(/DONE [0-9a-f]+/, 'DONE'); }],
   ['fix before triage', data => { data.events = [...data.events.slice(0, 2), ...data.events.slice(4), ...data.events.slice(2, 4)]; }],
   ['triage before review delivery', data => { [data.events[1], data.events[2]] = [data.events[2], data.events[1]]; }],
   ['automatic post-fix reviewer', data => { data.events.push({ type: 'tool_execution_start', toolName: 'task', args: { tasks: [{ name: 'AutomaticReview', agent: 'sdd-reviewer' }] } }); }],

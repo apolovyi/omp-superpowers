@@ -149,7 +149,13 @@ if (mode === 'inline' || mode === 'delegated') {
   if (mode === 'delegated') {
     assert.equal(fixers.length, 1, 'Confirmed problems require one fix batch');
     assert.equal(fixers[0].agent, 'sdd-implementer');
-    assert.ok(triager.completedAt < fixers[0].startedAt, 'Triage must finish before fixing starts');
+    const [fixer] = fixers;
+    assert.ok(triager.completedAt < fixer.startedAt, 'Triage must finish before fixing starts');
+    assert.ok(fixer.completedAt > fixer.startedAt, 'Parent never received the completed fixer result');
+    const fixCommit = run('git', ['log', '-1', '--format=%H', `${head}..HEAD`, '--', 'feature.mjs']).trim();
+    const reported = fixer.output?.match(/\b[0-9a-f]{7,40}\b/g) ?? [];
+    assert.ok(fixCommit && reported.some(sha => fixCommit.startsWith(sha)), 'Fixer did not return the integrated source fix commit');
+    run('git', ['diff', '--exit-code', fixCommit, '--', 'feature.mjs']);
   } else {
     assert.equal(fixers.length, 0);
     const sourcePaths = ['feature.mjs', 'feature.test.mjs'].map(name => resolve(fixture, name));
