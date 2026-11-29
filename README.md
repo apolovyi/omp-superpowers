@@ -253,52 +253,7 @@ Everything else is upstream, unmodified.
 
 ## Maintaining the fork
 
-<details>
-<summary><b>Syncing with upstream</b></summary>
-
-```bash
-git fetch upstream --tags
-git rebase -X theirs upstream/main
-git push --force-with-lease origin main
-```
-
-Expect conflicts in `skills/subagent-driven-development/`, `skills/brainstorming/`, `skills/writing-plans/`, `skills/executing-plans/`, `skills/requesting-code-review/SKILL.md`, `skills/finishing-a-development-branch/SKILL.md`, `.pi/extensions/superpowers.ts`, `pi-tools.md`, `README.md`, and `package.json` whenever upstream touches them, this fork rewrites those files rather than appending to them (README.md is never a partial conflict). A sync that takes upstream's side of executing-plans or requesting-code-review brings back "review after every task" text that contradicts subagent-driven-development's review list: keep the fork's lines. In `package.json` keep the fork's identity and set `version` to `<new upstream version>-omp.1`: CI's package check fails until the version's base matches the upstream version in `.claude-plugin/plugin.json`. `agents/`, the extension's mapping paragraph, the omp blocks in `using-git-worktrees`, and the ovnfs section in `finishing-a-development-branch` are additive.
-
-A clean rebase is not the whole sync. Upstream's edits to text this fork replaced never reach the replacement, so read upstream's diff for those files and port what still applies. The v6.4.x sync needed two: `bash scripts/...` invocations in the SDD text, and `code-reviewer.md`'s new review rules. The v7.0.1 sync took the fork's side of brainstorming and ported the retune by hand, all but its small-change gate, and deleted upstream's `skills/subagent-driven-development/references/`; when upstream edits a file there, the rebase stops on a modify/delete conflict: keep it deleted (`git rm`), then read upstream's diff of that file for rule changes to port into the fork's SDD text. The reviewer reads the shared rubric and review policy at runtime. Carry compatible upstream review coverage improvements into those owners without restoring a fixed ladder or duplicate severity definitions.
-
-`-X theirs` also merges, without a conflict, whatever upstream hunks do not touch the fork's lines, so a file the fork rewrote can come out as a mix of both. In the v7.0.2 sync that happened to brainstorming (four of upstream's retune hunks in the fork's text; 7.0.2-omp.1 restored the fork's file, and 7.0.2-omp.2 ported the retune deliberately) and to `tests/brainstorm-server/server.test.js`. The other way round, a conflict in `.pi/extensions/superpowers.ts` resolves to the fork's side: v7.0.2's fix that drops the `agent_end` disarm conflicted with the fork's `willContinue` check and was lost until ported by hand. After the rebase, compare each file both sides changed (`git diff --name-only <old base> <old fork head>` against the same for upstream) with the fork's last release and with upstream's new one, and decide each by hand. Upstream's `tests/sdd-helper-paths/test-sdd-helper-paths.sh` checks that the fork's rewritten SDD and executing-plans text still says to run each helper by its absolute path.
-
-The fork changes upstream's `docs/superpowers/specs` and `docs/superpowers/plans` lines in brainstorming, writing-plans, executing-plans, subagent-driven-development and requesting-code-review. When upstream edits around one of them, `-X theirs` keeps the fork's whole conflicting hunk, so read upstream's diff of those lines and port the rest of the hunk. New upstream text naming `docs/superpowers/` fails `check-npm-package.sh` until it says `docs/specs/` or `docs/plans/`.
-
-</details>
-
-<details>
-<summary><b>Testing a skill change</b></summary>
-
-Skill changes need bounded live baseline/candidate behavioral evidence, not description recall or keyword assertions. Use immutable synthetic inputs with independently justified expectations and inspect actual tool/dispatch and verification outcomes. Run maintained-workstation evaluations through the installed `omp` launcher and its reviewed subscription profile; never copy credentials, introduce an API-key fallback or bypass source/configuration identity guards. Commit the candidate, update the deployment pin honestly, and distinguish candidate validation from acceptance. Record exact inputs, revisions, model/effort routing, outcomes and limitations; retain necessary sanitized evidence.
-
-</details>
-
-<details>
-<summary><b>Releasing</b></summary>
-
-1. Set `version` in `package.json`, move CHANGELOG.md's *Unreleased* entries under that version, commit, push, and wait for CI.
-2. Publish a GitHub release for the tag `v<version>`; the release workflow (`.github/workflows/release.yml`) publishes it to npm through Trusted Publishing, with provenance:
-
-```bash
-v=$(node -p "require('./package.json').version")
-awk -v h="## [$v]" 'index($0, h) == 1 {f = 1; next} f && /^(## )?\[/ {exit} f' CHANGELOG.md > /tmp/notes.md
-gh release create "v$v" --target main --title "v$v" --notes-file /tmp/notes.md
-```
-
-</details>
-
-<details>
-<summary><b>Checking a new omp version</b></summary>
-
-Before trusting a new omp release, re-check the harness facts this fork depends on, against the **running binary**, not an npm source tree that may lag it. `~/.bun/install/global/node_modules/@oh-my-pi/pi-coding-agent/src` routinely lags `omp --version` (a 17.4.2 tree sat beside an 18.1.17 binary while this README was written, and the isolation setting had been renamed in between). omp's own system prompt changes too: 18.18.3's speed rules made agents build fully specified behavior changes without brainstorming until the extension said those rules don't cover an approval step, so re-run a fully specified never-small request after each omp update. The fork was first verified against omp 18.4.10; its vibe-mode text and the subagent check rule were re-checked against 18.4.12; the `task.isolation` notes against 18.11.0, live on 18.12.6, and again on 18.18.3 with ovnfs; the extension's per-prompt bootstrap, the helper scripts and the ovnfs paths live on 18.18.1; and the approval rule live on 18.18.3. To read the exact running version's source, pack it into a temp dir: `cd "$(mktemp -d)" && npm pack @oh-my-pi/pi-coding-agent@$(omp --version | cut -d/ -f2) && tar xzf *.tgz` (source under `package/src`). The live oracles are `omp config list --json` (every setting and its default), the `task` tool's own description in a session (agent roster, item fields), a `session_init.resolvedModel` line in a subagent transcript (what actually resolved), the docs at `omp read omp://`, and `grep -a` on the binary for an exact string when you need to know whether a code path exists.
-
-</details>
+For an update to `apolovyi/omp-superpowers`, follow `UPDATE-FORK.md`. The upstream package's release process does not publish this fork or select a workstation revision.
 
 ## License
 
