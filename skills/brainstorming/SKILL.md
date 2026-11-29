@@ -16,7 +16,7 @@ hundred decisions they never mention the way they would have made them.
 
 ## Proposal-only assignment
 
-When the coordinator explicitly assigns **proposal only** for an agreed-behavior ticket, the interview and implementation handoff below do not apply. Use the supplied observation, evidence, finding and source revision. Examine credible alternatives, recommend a design, name the affected ownership boundaries, and give a discriminating proof. Return the proposal itself. If evidence is insufficient, say exactly what cannot be decided. Do not edit the checkout, publish a draft, ask for a vote, write an execution plan or begin implementation. On a correction, revise your own proposal against the supplied finding. The coordinator owns publication and selection belongs to the comparative reviewer.
+When the coordinator explicitly assigns **proposal only** for an agreed-behavior ticket, the interview and implementation handoff below do not apply. Use the supplied observation, evidence, finding and source revision. Examine credible alternatives, recommend a design, name the affected ownership boundaries, and give a discriminating proof. Return the proposal itself. If evidence is insufficient, say exactly what cannot be decided. Do not edit the checkout, publish a draft, ask for a vote, write an execution plan or begin implementation. The coordinator owns publication.
 
 ## First: What Do You Actually Know?
 
