@@ -61,11 +61,7 @@ answers. The worktree and budget limits are in "Vibe mode" in
 
 ## Workflow-selected implementation
 
-A coordinator may delegate implementation or revision of an agreed ticket with an exact published design revision and an isolated checkout. This entry is not a claim of human plan approval. Use the published proposal and the coordinator's `assignedBase` from the assignment context. Stop if the design revision or `assignedBase` is missing, or if the starting `HEAD` differs from `assignedBase`. The ticket base and comment anchor commits describe where the inputs came from; they do not select the execution or review baseline.
-
-Derive the task plan from the proposal in the candidate's local ledger and use the supplied checkout. For a revision, address the correction brief and original comments within that proposal. Follow the TDD, integrated review and triage procedure below. In this entry, the final whole-branch review means all changes in `assignedBase..candidateHead`. Build the review package for that range and use the same exact base and head for the integrated reviewer and any triager. If a fix needs follow-up review, keep `assignedBase` and use the new candidate head. Read surrounding code as needed without substituting the ticket base for the assigned range.
-
-If the selected design cannot satisfy the ticket, return the contradiction to the coordinator instead of changing the agreed behavior. Report the actual reviewed base and head, test evidence and unresolved findings. Publication, independent CI, merge and deployment remain outside this assignment.
+A coordinator may explicitly delegate implementation of an agreed ticket with an exact published design revision, source base and isolated candidate checkout. This is a separate entry, not a claim of human plan approval. Use the proposal identified by the assigned design revision and confirm the checkout starts at the supplied base. Stop if the design revision is missing or the base differs. Derive the task plan from that design in the candidate's local ledger; use the supplied isolated checkout rather than requesting another worktree. Execute with the same TDD, integrated review and triage below. If the selected design cannot satisfy the ticket, return the contradiction to the coordinator instead of changing the agreed behavior. Return the exact reviewed base/head, test evidence and unresolved findings. Publication, independent CI, merge and deployment remain outside this assignment.
 
 ## When to Use
 
