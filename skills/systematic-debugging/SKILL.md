@@ -79,9 +79,9 @@ You MUST complete each phase before proceeding to the next.
      - Verify environment/config propagation
      - Check state at each layer
 
-   Run once to gather evidence showing WHERE it breaks
-   THEN analyze evidence to identify failing component
-   THEN investigate that specific component
+   Use evidence to locate WHERE actual behavior diverges from the expected outcome
+   THEN trace the decision or interaction that produced that divergence
+   THEN check that this explanation accounts for what was observed
    ```
 
    **Example (multi-layer system):**
@@ -112,10 +112,10 @@ You MUST complete each phase before proceeding to the next.
    See `root-cause-tracing.md` in this directory for the complete backward tracing technique.
 
    **Quick version:**
-   - Where does bad value originate?
-   - What called this with bad value?
-   - Keep tracing up until you find the source
-   - Fix at source, not at symptom
+   - What did the system know when it made the decision?
+   - Where did that information come from, and what reached the next step?
+   - Trace what was preserved, changed, or lost until you can explain
+     the observed outcome. Separate what you observed from what you inferred.
 
 ### Phase 2: Pattern Analysis
 

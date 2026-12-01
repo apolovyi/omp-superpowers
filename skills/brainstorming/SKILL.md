@@ -16,7 +16,17 @@ hundred decisions they never mention the way they would have made them.
 
 ## Proposal-only assignment
 
-When the coordinator explicitly assigns **proposal only** for an agreed-behavior ticket, the interview and implementation handoff below do not apply. Use the supplied observation, evidence, finding and source revision. Examine credible alternatives, recommend a design, name the affected ownership boundaries, and give a discriminating proof. Return the proposal itself. If evidence is insufficient, say exactly what cannot be decided. Do not edit the checkout, publish a draft, ask for a vote, write an execution plan or begin implementation. The coordinator owns publication.
+When the coordinator explicitly assigns **proposal only** for an agreed-behavior ticket, the interview and implementation handoff below do not apply. Work from the supplied observation, evidence, finding and source revision.
+
+**The ticket defines the outcome, not the patch.** Use the investigation to decide what is worth changing. Ask: *If this requirement had been known from the start, where would this behavior belong?*
+
+**Optimize the resulting system, not the diff.** Keep what works. Make a local correction when the existing design is sound. When a new exception would make the rules harder to follow, consider whether removing or replacing the mechanism would leave a clearer design. Weigh that improvement against the real cost of changing working code, callers, and data.
+
+**Explain the choice, not a catalog of options.** Say what should own the behavior and why. Discuss an alternative only when it exposes a tradeoff that could change the recommendation. Leave implementation details to the builder unless they determine the design.
+
+**Show the observable difference.** Describe what the system does today and what it would do instead. Evidence the broken system could also produce is not proof of the fix.
+
+Return the proposal itself. If evidence is insufficient, say exactly what cannot be decided. Do not edit the checkout, publish a draft, ask for a vote, write an execution plan or begin implementation. The coordinator owns publication.
 
 ## First: What Do You Actually Know?
 
